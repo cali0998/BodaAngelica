@@ -79,12 +79,6 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .login-box {
-      max-width: 400px;
-      margin: 50px auto;
-      text-align: center;
-    }
-
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -232,8 +226,6 @@
       color: var(--rose-pale);
       min-height: 20px;
     }
-
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -245,17 +237,7 @@
       <p>Administración de invitados y enlaces personalizados</p>
     </div>
 
-    <!-- ACCESO CON CLAVE -->
-    <div id="loginSection" class="box login-box">
-      <h2 style="margin-top: 0; font-size: 1.2rem; font-weight: 500; color: var(--rose-pale);">Acceso Privado</h2>
-      <p style="font-size: 0.88rem; margin-bottom: 16px;">Ingresa la clave para gestionar la lista de invitados.</p>
-      <input type="password" id="claveInput" placeholder="Escribe la clave..." onkeydown="if(event.key==='Enter') validarClave()">
-      <button class="btn-add" style="width: 100%; margin-top: 12px;" onclick="validarClave()">Entrar</button>
-      <div id="loginMsg" class="msg-feedback"></div>
-    </div>
-
-    <!-- PANEL PRINCIPAL -->
-    <div id="panelSection" class="hidden">
+    <div id="panelSection">
 
       <!-- RESUMEN -->
       <div class="stats-grid">
@@ -323,30 +305,7 @@
     const SUPABASE_KEY = 'sb_publishable_ONwOEEIzAHgHKvkBWsUxBQ_ImHINPbq';
     const INVITACION_BASE = 'https://cali0998.github.io/BodaAngelica/boda.html?c=';
 
-    // Cambia esta clave antes de compartir el enlace con los novios
-    const CLAVE_PANEL = 'cedros2027';
-
     let invitadosLista = [];
-
-    function validarClave() {
-      const val = document.getElementById('claveInput').value.trim();
-      if (val === CLAVE_PANEL) {
-        sessionStorage.setItem('boda_ya_auth', '1');
-        mostrarPanel();
-      } else {
-        document.getElementById('loginMsg').innerText = 'Clave incorrecta.';
-      }
-    }
-
-    function mostrarPanel() {
-      document.getElementById('loginSection').classList.add('hidden');
-      document.getElementById('panelSection').classList.remove('hidden');
-      cargarInvitados();
-    }
-
-    if (sessionStorage.getItem('boda_ya_auth') === '1') {
-      mostrarPanel();
-    }
 
     function generarCodigoLimpio(texto, codigoManual) {
       const base = (codigoManual || texto || 'invitado')
@@ -561,6 +520,8 @@
     function escapeAttr(str) {
       return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
+
+    cargarInvitados();
   </script>
 </body>
 </html>
