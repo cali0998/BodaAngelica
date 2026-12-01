@@ -67,13 +67,10 @@
     /* ==============================================================
        ENCUADRES EXACTOS Y POSICIÓN DE TARJETAS SEGÚN CADA FOTO REAL
        ============================================================== */
-    
-    /* 1. PORTADA (1601.1): Abrazados junto al río; el rostro sonriente de Angélica está al 30% de altura */
     .hero { 
       background-position: 50% 30% !important; 
     }
 
-    /* 2. INVITADO (178): Novios a la derecha junto al tronco del árbol (rostros al 24% de altura) -> Tarjeta a la IZQUIERDA */
     .seccion-pase { 
       z-index: 9; 
       align-items: flex-start; 
@@ -82,16 +79,14 @@
       background-position: 62% 24% !important; 
     } 
 
-    /* 3. CEREMONIA Y RECEPCIÓN (162): Sentados mirándose entre helechos (rostros al 52% de altura) -> Tarjeta a la DERECHA */
     .seccion-lugar { 
       z-index: 8; 
       align-items: flex-end; 
       justify-content: center; 
       padding-right: 7%; 
-      background-position: 45% 52% !important; 
+      background-position: 50% 35% !important; 
     } 
 
-    /* 4. ITINERARIO (166): Dando vuelta bajo las hojas de palma (rostros al 42% de altura) -> Tarjeta a la IZQUIERDA */
     .seccion-itinerario { 
       z-index: 7; 
       align-items: flex-start; 
@@ -100,7 +95,6 @@
       background-position: 55% 42% !important; 
     }
 
-    /* 5. CARRUSEL / HISTORIA DE AMOR (171): Mirándose de cerca con fondo verde oscuro (rostros al 36% de altura) -> Tarjeta a la DERECHA */
     .seccion-nosotros { 
       z-index: 6; 
       align-items: flex-end; 
@@ -109,7 +103,6 @@
       background-position: 38% 36% !important; 
     } 
 
-    /* 6. CÓDIGO DE VESTIMENTA (180): Manos entrelazadas con anillo en el centro (54% de altura) -> Tarjeta a la IZQUIERDA */
     .seccion-vestimenta { 
       z-index: 5; 
       align-items: flex-start; 
@@ -118,7 +111,6 @@
       background-position: 58% 54% !important; 
     } 
 
-    /* 7. MESA DE REGALOS (161): Detalle de las manos y el anillo sobre la espalda (52% de altura) -> Tarjeta a la DERECHA */
     .seccion-regalos { 
       z-index: 4; 
       align-items: flex-end; 
@@ -127,7 +119,6 @@
       background-position: 48% 52% !important; 
     } 
 
-    /* 8. COMPARTE TUS FOTOS / QR (164): Mano mostrando el anillo al centro (48% de altura) -> Tarjeta a la IZQUIERDA */
     .seccion-qr { 
       z-index: 3; 
       align-items: flex-start; 
@@ -136,7 +127,6 @@
       background-position: 52% 48% !important; 
     } 
 
-    /* 9. SECCIÓN FINAL (177): Acariciando la mejilla junto al río (rostros al 28% de altura) -> Tarjeta a la IZQUIERDA */
     .seccion-final { 
       z-index: 2; 
       align-items: flex-start; 
@@ -566,8 +556,7 @@
     .reveal.active { opacity: 1; transform: translateY(0); }
 
     /* ==============================================================
-       AJUSTES PARA MÓVILES: LAS TARJETAS QUEDAN ABAJO PARA DEJAR
-       SIEMPRE LIBRE Y VISIBLE A LOS NOVIOS ARRIBA
+       AJUSTES PARA MÓVILES
        ============================================================== */
     @media (max-width: 600px) {
       section {
@@ -588,9 +577,8 @@
         padding-bottom: 9vh !important; 
       }
 
-      /* Encuadres móviles centrados en los novios y el anillo */
       .seccion-pase { background-position: 56% 18% !important; }
-      .seccion-lugar { background-position: 48% 42% !important; }
+      .seccion-lugar { background-position: 50% 28% !important; }
       .seccion-itinerario { background-position: 52% 30% !important; }
       .seccion-nosotros { background-position: 45% 24% !important; }
       .seccion-vestimenta { background-position: 52% 42% !important; }
@@ -598,7 +586,6 @@
       .seccion-qr { background-position: 50% 35% !important; }
       .seccion-final { background-position: 52% 20% !important; }
       
-      /* Velo transparente arriba (0% a 48%) para que sus rostros se vean sin filtro, y oscuro abajo para leer el texto */
       section .overlay {
         background: linear-gradient(
           to bottom, 
@@ -954,17 +941,12 @@
   </div>
 
   <script>
-    // ==============================================================
-    // 1. GESTOR DE IMÁGENES EN PARALELO CON ENCUADRE INDIVIDUAL (CERO ESPERA EN SERIE)
-    //    Detecta el patrón de nombres una sola vez con la portada y
-    //    aplica el mismo patrón instantáneamente al resto de fotos.
-    // ==============================================================
     const PHOTO_SLOTS = [
       { num: 1,  orig: '1601.1', focus: '50% 25%', fallback: 'Foto10.webp' },
       { num: 2,  orig: '178',    focus: '55% 20%', fallback: 'Foto11.webp' },
-      { num: 3,  orig: '162',    focus: '50% 52%', fallback: 'Foto1.webp'  },
+      { num: 3,  orig: '171',    focus: '50% 35%', fallback: 'Foto2.webp'  },
       { num: 4,  orig: '166',    focus: '50% 38%', fallback: 'Foto5.webp'  },
-      { num: 5,  orig: '171',    focus: '48% 32%', fallback: 'Foto2.webp'  },
+      { num: 5,  orig: '162',    focus: '50% 52%', fallback: 'Foto1.webp'  },
       { num: 6,  orig: '180',    focus: '50% 55%', fallback: 'Foto13.webp' },
       { num: 7,  orig: '161',    focus: '50% 52%', fallback: 'Foto3.webp'  },
       { num: 8,  orig: '164',    focus: '50% 48%', fallback: 'Foto4.webp'  },
@@ -973,7 +955,7 @@
     ];
 
     const resolvedSlotCache = {};
-    let preferredPatternIndex = 0; // Guarda qué formato de nombre funcionó primero
+    let preferredPatternIndex = 0;
 
     function buildUrlByPattern(slot, patternIdx) {
       const n = slot.num;
@@ -995,7 +977,6 @@
       const slot = PHOTO_SLOTS[slotIndex];
 
       return new Promise((resolve) => {
-        // Primero intenta el patrón que ya sabemos que funcionó en este repositorio
         const primaryUrl = buildUrlByPattern(slot, preferredPatternIndex);
         const fastProbe = new Image();
         fastProbe.decoding = 'async';
@@ -1004,7 +985,6 @@
           resolve(primaryUrl);
         };
         fastProbe.onerror = () => {
-          // Si falla, lanza las variantes principales y se queda con la primera que responda
           let settled = false;
           const patterns = [0, 1, 2, 3, 4, 5, 6];
           let remaining = patterns.length;
@@ -1044,7 +1024,6 @@
       });
     }
 
-    // Cargar la portada al instante y luego la sección 2
     const allSlotSections = document.querySelectorAll('section[data-slot]');
     if (allSlotSections[0]) applySectionBackground(allSlotSections[0]);
     if (allSlotSections[1]) setTimeout(() => applySectionBackground(allSlotSections[1]), 120);
@@ -1062,9 +1041,6 @@
       if (idx >= 2) sectionObserver.observe(sec);
     });
 
-    // ==============================================================
-    // 2. CARRUSEL INFINITO DIFERIDO (SE CONSTRUYE SIN FRENAR EL INICIO)
-    // ==============================================================
     const track = document.getElementById('carouselTrack');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
@@ -1081,7 +1057,6 @@
       img.alt = `Foto ${slotIndex + 1}`;
       img.decoding = 'async';
       img.loading = 'lazy';
-      // Aplica el encuadre exacto también dentro de la tarjeta del carrusel para que no corte cabezas
       img.style.objectPosition = slot.focus;
       resolveSlotUrlFast(slotIndex).then(validUrl => {
         img.src = validUrl;
@@ -1158,7 +1133,6 @@
       });
     }
 
-    // Construir el carrusel cuando el usuario se acerca a la sección (o 1.2s después de cargar la portada)
     const carruselObserver = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
         initCarousel();
@@ -1178,7 +1152,6 @@
 
     window.addEventListener('resize', () => updateCarousel(false));
 
-    // --- VISOR MODAL CON FLECHAS SIGUIENTE / ANTERIOR ---
     const modal = document.getElementById('imageModal');
     const expandedImg = document.getElementById('expandedImg');
     const closeModalBtn = document.getElementById('closeModal');
@@ -1262,9 +1235,6 @@
       if (e.target === modal) hideModal();
     });
 
-    // ==============================================================
-    // 3. SUPABASE E INVITADOS
-    // ==============================================================
     const SUPABASE_URL = 'https://xivwjycapgbmvstqmonp.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_ONwOEEIzAHgHKvkBWsUxBQ_ImHINPbq';
 
@@ -1446,7 +1416,6 @@
       document.getElementById("seconds").innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
     }, 1000);
 
-    // --- CONTROL DE MÚSICA BLINDADO ---
     const bgMusic = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-btn');
 
