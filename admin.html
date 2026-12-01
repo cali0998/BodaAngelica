@@ -37,7 +37,7 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
     }
 
@@ -110,7 +110,7 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1.3fr auto;
+      grid-template-columns: 2fr 1fr 1.2fr auto;
       gap: 10px;
       align-items: center;
     }
@@ -264,7 +264,7 @@
         <h2 style="margin: 0 0 14px 0; font-size: 1rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1.4px; color: var(--rose-pale);">Agregar nuevo invitado</h2>
         <div class="form-grid">
           <input type="text" id="inputNombre" placeholder="Nombre del invitado o familia (ej. Familia Jiménez)">
-          <input type="number" id="inputPases" placeholder="Pases" min="1" max="20" value="2">
+          <input type="number" id="inputPases" placeholder="Pases" min="1" max="20" value="1">
           <input type="text" id="inputCodigo" placeholder="Código (opcional, se crea solo)">
           <button class="btn-add" onclick="agregarInvitado()">Agregar</button>
         </div>
@@ -307,16 +307,21 @@
 
     let invitadosLista = [];
 
-    function generarCodigoLimpio(texto, codigoManual) {
-      const base = (codigoManual || texto || 'invitado')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-        .slice(0, 22);
-      const sufijo = Math.floor(100 + Math.random() * 900);
-      return codigoManual ? base : `${base || 'inv'}-${sufijo}`;
+    function generarCodigoAleatorio(codigoManual) {
+      if (codigoManual && codigoManual.trim() !== '') {
+        return codigoManual
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, '')
+          .slice(0, 22);
+      }
+      const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+      let randomPart = '';
+      for (let i = 0; i < 8; i++) {
+        randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `ya-${randomPart}`;
     }
 
     async function cargarInvitados() {
@@ -334,7 +339,7 @@
         actualizarEstadisticas();
         renderTabla();
       } catch (err) {
-        document.getElementById('tablaBody').innerHTML = '<tr><td colspan="5">No se pudo cargar la tabla. Revisa los permisos en Supabase.</td></tr>';
+        document.getElementById('tablaBody').innerHTML = '<tr><td colspan="5">No se pudo cargar la tabla. Revisa las políticas RLS en Supabase.</td></tr>';
         tableMsg.innerText = err.message;
       }
     }
@@ -364,7 +369,7 @@
 
       const filtrados = invitadosLista.filter(inv => {
         const nom = (inv.nombre || '').toLowerCase();
-        const cod = (inv.codigo || '').toLowerCase();
+        const cod = String(inv.codigo || '').toLowerCase();
         return !filtro || nom.includes(filtro) || cod.includes(filtro);
       });
 
@@ -374,25 +379,26 @@
       }
 
       tbody.innerHTML = filtrados.map(inv => {
-        const est = (inv.estado || 'Pendiente');
+        const est = (inv.estado || 'pendiente');
         const estLower = est.toLowerCase();
         let badgeClass = 'badge-pend';
         if (estLower.includes('confirmado')) badgeClass = 'badge-ok';
         else if (estLower.includes('declinado')) badgeClass = 'badge-no';
 
-        const link = `${INVITACION_BASE}${encodeURIComponent(inv.codigo)}`;
+        const valorCodigo = String(inv.codigo || '');
+        const link = `${INVITACION_BASE}${encodeURIComponent(valorCodigo)}`;
 
         return `
           <tr>
             <td><strong>${escapeHtml(inv.nombre || '')}</strong></td>
             <td>${escapeHtml(String(inv.pases ?? ''))}</td>
-            <td><code>${escapeHtml(inv.codigo || '')}</code></td>
+            <td><code>${escapeHtml(valorCodigo)}</code></td>
             <td><span class="badge ${badgeClass}">${escapeHtml(est)}</span></td>
             <td>
               <div class="actions-cell">
                 <button class="btn-copy" onclick="copiarLink('${escapeAttr(link)}', this)">Copiar link</button>
-                <button class="btn-edit" onclick="editarInvitado('${escapeAttr(inv.codigo)}', '${escapeAttr(inv.nombre)}', ${parseInt(inv.pases, 10) || 1})">Editar</button>
-                <button class="btn-del" onclick="eliminarInvitado('${escapeAttr(inv.codigo)}', '${escapeAttr(inv.nombre)}')">Quitar</button>
+                <button class="btn-edit" onclick="editarInvitado('${escapeAttr(valorCodigo)}', '${escapeAttr(inv.nombre || '')}', ${parseInt(inv.pases, 10) || 1})">Editar</button>
+                <button class="btn-del" onclick="eliminarInvitado('${escapeAttr(valorCodigo)}', '${escapeAttr(inv.nombre || '')}')">Quitar</button>
               </div>
             </td>
           </tr>
@@ -411,13 +417,21 @@
         return;
       }
 
-      const codigo = generarCodigoLimpio(nombre, codigoRaw);
+      const codigo = generarCodigoAleatorio(codigoRaw);
       if (!codigo) {
         formMsg.innerText = 'El código no es válido.';
         return;
       }
 
       formMsg.innerText = 'Guardando invitado...';
+
+      const nuevoRegistro = {
+        nombre: nombre,
+        pases: pases,
+        codigo: codigo,
+        estado: 'pendiente',
+        es_duplicado: false
+      };
 
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/invitados`, {
@@ -428,12 +442,7 @@
             'Authorization': `Bearer ${SUPABASE_KEY}`,
             'Prefer': 'return=representation'
           },
-          body: JSON.stringify({
-            nombre: nombre,
-            pases: pases,
-            codigo: codigo,
-            estado: 'Pendiente'
-          })
+          body: JSON.stringify(nuevoRegistro)
         });
 
         if (!res.ok) {
