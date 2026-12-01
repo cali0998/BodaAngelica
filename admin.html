@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Panel de Invitados • Yader & Angélica</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --white-ivory: #fdfbf9;
+      --rose-pale: #f2c6c2;
+      --rose-button: #c47d82;
+      --rose-dark: #9e585e;
+      --eucalyptus: #5b7e68;
+      --eucalyptus-dark: #1b3022;
+      --panel-bg: rgba(20, 34, 24, 0.9);
+      --card-surface: rgba(255, 255, 255, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      background-color: #142218;
+      background-image: radial-gradient(circle at 15% 15%, rgba(91, 126, 104, 0.28) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 20%, rgba(196, 125, 135, 0.22) 0%, transparent 45%),
+                        linear-gradient(160deg, #142218 0%, #1d3123 55%, #121d15 100%);
+      color: var(--white-ivory);
+      min-height: 100svh;
+      padding: 28px 16px 60px 16px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .header-box {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header-box span {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-pale);
+      font-weight: 500;
+    }
+
+    .header-box h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.6rem;
+      font-weight: 400;
+      color: var(--rose-pale);
+      margin: 4px 0;
+      line-height: 1.1;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .header-box p {
+      margin: 4px 0 0 0;
+      font-size: 0.95rem;
+      color: rgba(253, 251, 249, 0.85);
+    }
+
+    .box {
+      background: var(--panel-bg);
+      border: 1px solid rgba(242, 198, 194, 0.25);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .login-box {
+      max-width: 400px;
+      margin: 50px auto;
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card-surface);
+      border: 1px solid rgba(242, 198, 194, 0.2);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--rose-pale);
+    }
+
+    .stat-card small {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: rgba(253, 251, 249, 0.8);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.3fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(242, 198, 194, 0.35);
+      background: rgba(12, 22, 15, 0.85);
+      color: var(--white-ivory);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--rose-pale);
+    }
+
+    button {
+      padding: 12px 18px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.25s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-add { background: var(--eucalyptus); }
+    .btn-add:hover { background: #496955; }
+
+    .btn-copy { background: var(--rose-button); padding: 7px 12px; font-size: 0.72rem; }
+    .btn-copy:hover { background: var(--rose-dark); }
+
+    .btn-edit { background: rgba(91, 126, 104, 0.45); padding: 7px 11px; font-size: 0.72rem; }
+    .btn-edit:hover { background: var(--eucalyptus); }
+
+    .btn-del { background: rgba(158, 88, 94, 0.55); padding: 7px 11px; font-size: 0.72rem; }
+    .btn-del:hover { background: var(--rose-dark); }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .toolbar input {
+      max-width: 280px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    th {
+      color: var(--rose-pale);
+      font-weight: 500;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .badge-ok { background: rgba(91, 126, 104, 0.45); color: #d8f0df; }
+    .badge-no { background: rgba(158, 88, 94, 0.45); color: #ffd6d9; }
+    .badge-pend { background: rgba(255, 255, 255, 0.14); color: var(--rose-pale); }
+
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .msg-feedback {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--rose-pale);
+      min-height: 20px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header-box">
+      <span>14 de marzo de 2027 • Los Cedros, Jiménez</span>
+      <h1>Yader &amp; Angélica</h1>
+      <p>Administración de invitados y enlaces personalizados</p>
+    </div>
+
+    <!-- ACCESO CON CLAVE -->
+    <div id="loginSection" class="box login-box">
+      <h2 style="margin-top: 0; font-size: 1.2rem; font-weight: 500; color: var(--rose-pale);">Acceso Privado</h2>
+      <p style="font-size: 0.88rem; margin-bottom: 16px;">Ingresa la clave para gestionar la lista de invitados.</p>
+      <input type="password" id="claveInput" placeholder="Escribe la clave..." onkeydown="if(event.key==='Enter') validarClave()">
+      <button class="btn-add" style="width: 100%; margin-top: 12px;" onclick="validarClave()">Entrar</button>
+      <div id="loginMsg" class="msg-feedback"></div>
+    </div>
+
+    <!-- PANEL PRINCIPAL -->
+    <div id="panelSection" class="hidden">
+
+      <!-- RESUMEN -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <strong id="statInvitaciones">0</strong>
+          <small>Invitaciones</small>
+        </div>
+        <div class="stat-card">
+          <strong id="statPasesTotal">0</strong>
+          <small>Pases Totales</small>
+        </div>
+        <div class="stat-card">
+          <strong id="statPasesConfirmados">0</strong>
+          <small>Pases Confirmados</small>
+        </div>
+        <div class="stat-card">
+          <strong id="statDeclinados">0</strong>
+          <small>Declinados</small>
+        </div>
+      </div>
+
+      <!-- AGREGAR INVITADO -->
+      <div class="box">
+        <h2 style="margin: 0 0 14px 0; font-size: 1rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1.4px; color: var(--rose-pale);">Agregar nuevo invitado</h2>
+        <div class="form-grid">
+          <input type="text" id="inputNombre" placeholder="Nombre del invitado o familia (ej. Familia Jiménez)">
+          <input type="number" id="inputPases" placeholder="Pases" min="1" max="20" value="2">
+          <input type="text" id="inputCodigo" placeholder="Código (opcional, se crea solo)">
+          <button class="btn-add" onclick="agregarInvitado()">Agregar</button>
+        </div>
+        <div id="formMsg" class="msg-feedback"></div>
+      </div>
+
+      <!-- TABLA DE INVITADOS -->
+      <div class="box">
+        <div class="toolbar">
+          <input type="text" id="buscarInput" placeholder="Buscar por nombre o código..." oninput="renderTabla()">
+          <button class="btn-edit" onclick="cargarInvitados()">Actualizar lista</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invitado</th>
+                <th>Pases</th>
+                <th>Código</th>
+                <th>Estado</th>
+                <th>Enlace y acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaBody">
+              <tr><td colspan="5">Cargando invitados...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="tableMsg" class="msg-feedback"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://xivwjycapgbmvstqmonp.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_ONwOEEIzAHgHKvkBWsUxBQ_ImHINPbq';
+    const INVITACION_BASE = 'https://cali0998.github.io/BodaAngelica/boda.html?c=';
+
+    // Cambia esta clave antes de compartir el enlace con los novios
+    const CLAVE_PANEL = 'cedros2027';
+
+    let invitadosLista = [];
+
+    function validarClave() {
+      const val = document.getElementById('claveInput').value.trim();
+      if (val === CLAVE_PANEL) {
+        sessionStorage.setItem('boda_ya_auth', '1');
+        mostrarPanel();
+      } else {
+        document.getElementById('loginMsg').innerText = 'Clave incorrecta.';
+      }
+    }
+
+    function mostrarPanel() {
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('panelSection').classList.remove('hidden');
+      cargarInvitados();
+    }
+
+    if (sessionStorage.getItem('boda_ya_auth') === '1') {
+      mostrarPanel();
+    }
+
+    function generarCodigoLimpio(texto, codigoManual) {
+      const base = (codigoManual || texto || 'invitado')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 22);
+      const sufijo = Math.floor(100 + Math.random() * 900);
+      return codigoManual ? base : `${base || 'inv'}-${sufijo}`;
+    }
+
+    async function cargarInvitados() {
+      const tableMsg = document.getElementById('tableMsg');
+      tableMsg.innerText = '';
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/invitados?select=*&order=id.asc`, {
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error('Error al consultar Supabase');
+        invitadosLista = await res.json();
+        actualizarEstadisticas();
+        renderTabla();
+      } catch (err) {
+        document.getElementById('tablaBody').innerHTML = '<tr><td colspan="5">No se pudo cargar la tabla. Revisa los permisos en Supabase.</td></tr>';
+        tableMsg.innerText = err.message;
+      }
+    }
+
+    function actualizarEstadisticas() {
+      let totalPases = 0;
+      let confirmadosPases = 0;
+      let declinadosCount = 0;
+
+      invitadosLista.forEach(inv => {
+        const p = parseInt(inv.pases, 10) || 0;
+        totalPases += p;
+        const est = (inv.estado || '').toLowerCase();
+        if (est.includes('confirmado')) confirmadosPases += p;
+        if (est.includes('declinado')) declinadosCount++;
+      });
+
+      document.getElementById('statInvitaciones').innerText = invitadosLista.length;
+      document.getElementById('statPasesTotal').innerText = totalPases;
+      document.getElementById('statPasesConfirmados').innerText = confirmadosPases;
+      document.getElementById('statDeclinados').innerText = declinadosCount;
+    }
+
+    function renderTabla() {
+      const filtro = (document.getElementById('buscarInput').value || '').toLowerCase().trim();
+      const tbody = document.getElementById('tablaBody');
+
+      const filtrados = invitadosLista.filter(inv => {
+        const nom = (inv.nombre || '').toLowerCase();
+        const cod = (inv.codigo || '').toLowerCase();
+        return !filtro || nom.includes(filtro) || cod.includes(filtro);
+      });
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5">No hay invitados que coincidan.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(inv => {
+        const est = (inv.estado || 'Pendiente');
+        const estLower = est.toLowerCase();
+        let badgeClass = 'badge-pend';
+        if (estLower.includes('confirmado')) badgeClass = 'badge-ok';
+        else if (estLower.includes('declinado')) badgeClass = 'badge-no';
+
+        const link = `${INVITACION_BASE}${encodeURIComponent(inv.codigo)}`;
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(inv.nombre || '')}</strong></td>
+            <td>${escapeHtml(String(inv.pases ?? ''))}</td>
+            <td><code>${escapeHtml(inv.codigo || '')}</code></td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(est)}</span></td>
+            <td>
+              <div class="actions-cell">
+                <button class="btn-copy" onclick="copiarLink('${escapeAttr(link)}', this)">Copiar link</button>
+                <button class="btn-edit" onclick="editarInvitado('${escapeAttr(inv.codigo)}', '${escapeAttr(inv.nombre)}', ${parseInt(inv.pases, 10) || 1})">Editar</button>
+                <button class="btn-del" onclick="eliminarInvitado('${escapeAttr(inv.codigo)}', '${escapeAttr(inv.nombre)}')">Quitar</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function agregarInvitado() {
+      const nombre = document.getElementById('inputNombre').value.trim();
+      const pases = parseInt(document.getElementById('inputPases').value, 10) || 1;
+      const codigoRaw = document.getElementById('inputCodigo').value.trim();
+      const formMsg = document.getElementById('formMsg');
+
+      if (!nombre) {
+        formMsg.innerText = 'Escribe el nombre del invitado.';
+        return;
+      }
+
+      const codigo = generarCodigoLimpio(nombre, codigoRaw);
+      if (!codigo) {
+        formMsg.innerText = 'El código no es válido.';
+        return;
+      }
+
+      formMsg.innerText = 'Guardando invitado...';
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/invitados`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Prefer': 'return=representation'
+          },
+          body: JSON.stringify({
+            nombre: nombre,
+            pases: pases,
+            codigo: codigo,
+            estado: 'Pendiente'
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || 'No se pudo guardar');
+        }
+
+        document.getElementById('inputNombre').value = '';
+        document.getElementById('inputCodigo').value = '';
+        formMsg.innerText = `Agregado: ${nombre} (código: ${codigo})`;
+        await cargarInvitados();
+      } catch (err) {
+        formMsg.innerText = `Error al agregar: ${err.message}`;
+      }
+    }
+
+    async function editarInvitado(codigo, nombreActual, pasesActual) {
+      const nuevoNombre = prompt('Nuevo nombre del invitado:', nombreActual);
+      if (nuevoNombre === null) return;
+      const nuevoNombreLimpio = nuevoNombre.trim();
+      if (!nuevoNombreLimpio) return;
+
+      const nuevosPasesStr = prompt('Cantidad de pases:', String(pasesActual));
+      if (nuevosPasesStr === null) return;
+      const nuevosPases = parseInt(nuevosPasesStr, 10);
+      if (isNaN(nuevosPases) || nuevosPases < 1) return;
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/invitados?codigo=eq.${encodeURIComponent(codigo)}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            nombre: nuevoNombreLimpio,
+            pases: nuevosPases
+          })
+        });
+        if (!res.ok) throw new Error('No se pudo actualizar');
+        await cargarInvitados();
+      } catch (err) {
+        document.getElementById('tableMsg').innerText = `Error al editar: ${err.message}`;
+      }
+    }
+
+    async function eliminarInvitado(codigo, nombre) {
+      if (!confirm(`¿Quitar a "${nombre}" (${codigo}) de la lista?`)) return;
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/invitados?codigo=eq.${encodeURIComponent(codigo)}`, {
+          method: 'DELETE',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Prefer': 'return=minimal'
+          }
+        });
+        if (!res.ok) throw new Error('No se pudo eliminar');
+        await cargarInvitados();
+      } catch (err) {
+        document.getElementById('tableMsg').innerText = `Error al quitar: ${err.message}`;
+      }
+    }
+
+    function copiarLink(url, btnEl) {
+      navigator.clipboard.writeText(url).then(() => {
+        const textoOriginal = btnEl.innerText;
+        btnEl.innerText = '¡Copiado!';
+        setTimeout(() => { btnEl.innerText = textoOriginal; }, 1600);
+      }).catch(() => {
+        prompt('Copia este enlace:', url);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>
