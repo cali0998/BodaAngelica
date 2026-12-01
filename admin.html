@@ -2,381 +2,565 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Galería • Carlos & Joselyn 💍</title>
-  
-  <link rel="preconnect" href="https://res.cloudinary.com">
-  <link rel="dns-prefetch" href="https://res.cloudinary.com">
-  
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Panel de Invitados • Yader & Angélica</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --gold: #c59d5f;
-      --gold-dark: #a67b45;
-      --wine: #4a0a16;
-      --jade: #0a2e24;
-      --glass: rgba(255, 255, 255, 0.05);
-      --border: rgba(197, 157, 95, 0.3);
+      --white-ivory: #fdfbf9;
+      --rose-pale: #f2c6c2;
+      --rose-button: #c47d82;
+      --rose-dark: #9e585e;
+      --eucalyptus: #5b7e68;
+      --eucalyptus-dark: #1b3022;
+      --panel-bg: rgba(20, 34, 24, 0.9);
+      --card-surface: rgba(255, 255, 255, 0.06);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
 
     body {
+      margin: 0;
       font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at center, var(--wine) 0%, var(--jade) 100%);
-      background-attachment: fixed; color: white;
-      min-height: 100vh; display: flex; flex-direction: column; align-items: center; 
-      padding: 30px 15px 100px 15px; /* Espacio extra abajo para el botón flotante */
-      overflow-x: hidden;
+      font-weight: 300;
+      background-color: #142218;
+      background-image: radial-gradient(circle at 15% 15%, rgba(91, 126, 104, 0.28) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 20%, rgba(196, 125, 135, 0.22) 0%, transparent 45%),
+                        linear-gradient(160deg, #142218 0%, #1d3123 55%, #121d15 100%);
+      color: var(--white-ivory);
+      min-height: 100svh;
+      padding: 28px 16px 60px 16px;
     }
 
-    /* LA TARJETA DE CRISTAL PRINCIPAL */
-    .glass-card {
-      background: var(--glass); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
-      border: 1px solid var(--border); border-radius: 40px;
-      padding: 45px 20px; text-align: center; max-width: 900px; width: 100%;
-      box-shadow: 0 40px 100px rgba(0,0,0,0.7); position: relative;
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
     }
 
-    /* Detalle elegante superior */
-    .glass-card::before {
-      content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 50px; height: 3px; background: var(--gold); border-radius: 0 0 10px 10px;
+    .header-box {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    /* TIPOGRAFÍAS UNIFICADAS */
-    h1 { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--gold); margin: 0 0 5px; font-weight: 600; line-height: 1.2; }
-    
-    .date-badge { 
-      font-size: 10px; letter-spacing: 5px; text-transform: uppercase; 
-      color: rgba(255,255,255,0.5); margin-bottom: 25px; display: block; 
+    .header-box span {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-pale);
+      font-weight: 500;
     }
 
-    .welcome-text { font-size: 14px; font-weight: 300; line-height: 1.5; color: rgba(255,255,255,0.7); margin-bottom: 5px; }
-    
-    #statusText { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 25px; font-weight: 600; }
-
-    /* BOTÓN DE DESCARGAR TODO (Estilo Secundario) */
-    .btn-action {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      height: 45px; padding: 0 20px; border-radius: 15px; font-weight: 500; text-transform: uppercase;
-      cursor: pointer; transition: all 0.3s ease; font-size: 10px; letter-spacing: 1.5px; 
-      text-decoration: none; margin-bottom: 20px;
-    }
-    .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--gold); }
-    .btn-secondary:active { background: rgba(197, 157, 95, 0.1); transform: scale(0.97); }
-
-    /* CUADRÍCULA DE LA GALERÍA */
-    #gallery { 
-      display: grid; 
-      grid-template-columns: repeat(3, 1fr); 
-      gap: 8px; width: 100%;
-      transform: translateZ(0); 
-    }
-    
-    .media-card { 
-      aspect-ratio: 1/1; background: rgba(0,0,0,0.2); border-radius: 12px; 
-      overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.05);
-      content-visibility: auto; contain-intrinsic-size: 100px 100px;
-      cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    .header-box h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.6rem;
+      font-weight: 400;
+      color: var(--rose-pale);
+      margin: 4px 0;
+      line-height: 1.1;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
     }
 
-    .media-card img { 
-      width: 100%; height: 100%; object-fit: cover; pointer-events: none; 
-      transition: transform 0.4s ease;
+    .header-box p {
+      margin: 4px 0 0 0;
+      font-size: 0.95rem;
+      color: rgba(253, 251, 249, 0.85);
     }
 
-    .media-card:hover img { transform: scale(1.05); }
-    
-    .play-icon { 
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
-      background: rgba(10, 10, 12, 0.7); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
-      border: 1px solid var(--border); border-radius: 50%; width: 40px; height: 40px; 
-      display: flex; align-items: center; justify-content: center; color: var(--gold);
-      padding-left: 3px; font-size: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    .box {
+      background: var(--panel-bg);
+      border: 1px solid rgba(242, 198, 194, 0.25);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    /* ESTADO VACÍO ELEGANTE */
-    .empty-state {
-      grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; padding: 40px 10px; text-align: center; opacity: 0.8;
-    }
-    .empty-state svg { width: 50px; height: 50px; margin-bottom: 15px; color: var(--gold); opacity: 0.8; }
-    .empty-state p { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); margin-bottom: 5px; }
-    .empty-state span { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
-
-    /* BOTÓN FLOTANTE PARA ACTUALIZAR (Estilo Primario) */
-    .btn-update {
-      position: fixed; bottom: 30px; right: 20px; background: var(--gold);
-      width: 60px; height: 60px; border-radius: 50%; border: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 99;
-      display: flex; align-items: center; justify-content: center; color: #111;
-      cursor: pointer; transition: transform 0.3s ease, background 0.3s ease;
-    }
-    .btn-update:active { transform: scale(0.9) rotate(180deg); background: var(--gold-dark); }
-
-    /* MODAL TIPO CINE PARA VER FOTOS */
-    .modal {
-      display: none; position: fixed; inset: 0; z-index: 9999;
-      background: rgba(5, 5, 7, 0.98); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      align-items: center; justify-content: center; opacity: 0; 
-      transition: opacity 0.3s ease-out;
-    }
-    .modal.show { opacity: 1; display: flex; }
-
-    #modal-content { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
-    
-    .modal-media { 
-      max-width: 100%; max-height: 80vh; object-fit: contain; 
-      border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-      transform: translateZ(0); animation: fadeIn 0.3s ease; 
+    .login-box {
+      max-width: 400px;
+      margin: 50px auto;
+      text-align: center;
     }
 
-    @keyframes fadeIn { from { opacity: 0.5; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
-
-    .nav-btn {
-      position: absolute; bottom: 40px; background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      color: var(--gold); width: 60px; height: 50px; border: 1px solid var(--border);
-      border-radius: 15px; font-size: 18px; z-index: 10; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: all 0.2s;
-    }
-    .nav-btn:active { background: var(--gold); color: #111; transform: scale(0.95); }
-    .prev { left: 20px; } .next { right: 20px; }
-    
-    @media (min-width: 600px) {
-      .glass-card { padding: 50px 40px; }
-      .nav-btn { top: 50%; bottom: auto; transform: translateY(-50%); width: 55px; height: 55px; border-radius: 50%; }
-      .prev { left: 30px; } .next { right: 30px; }
-      #gallery { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .close-modal { position: absolute; top: 25px; right: 25px; font-size: 40px; color: rgba(255,255,255,0.6); z-index: 11; cursor: pointer; transition: color 0.2s; }
-    .close-modal:hover { color: var(--gold); }
-    
-    /* BOTÓN GUARDAR NATIVO EN MODAL */
-    .download-btn { 
-      position: absolute; top: 25px; left: 25px; color: var(--gold); 
-      z-index: 11; cursor: pointer; transition: all 0.2s ease; text-decoration: none;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
-      border-radius: 50%; width: 45px; height: 45px; backdrop-filter: blur(5px);
+    .stat-card {
+      background: var(--card-surface);
+      border: 1px solid rgba(242, 198, 194, 0.2);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
     }
-    .download-btn:active { color: #111; background: var(--gold); transform: scale(0.95); }
 
-    .counter-text { position: absolute; bottom: 55px; font-size: 11px; color: var(--gold); letter-spacing: 2px; font-weight: 600; }
-    
-    .loader { border: 2px solid rgba(255,255,255,0.1); border-top: 2px solid var(--gold); border-radius: 50%; width: 25px; height: 25px; animation: spin 1s linear infinite; margin-bottom: 15px; }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .stat-card strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--rose-pale);
+    }
+
+    .stat-card small {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: rgba(253, 251, 249, 0.8);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.3fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(242, 198, 194, 0.35);
+      background: rgba(12, 22, 15, 0.85);
+      color: var(--white-ivory);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--rose-pale);
+    }
+
+    button {
+      padding: 12px 18px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.25s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-add { background: var(--eucalyptus); }
+    .btn-add:hover { background: #496955; }
+
+    .btn-copy { background: var(--rose-button); padding: 7px 12px; font-size: 0.72rem; }
+    .btn-copy:hover { background: var(--rose-dark); }
+
+    .btn-edit { background: rgba(91, 126, 104, 0.45); padding: 7px 11px; font-size: 0.72rem; }
+    .btn-edit:hover { background: var(--eucalyptus); }
+
+    .btn-del { background: rgba(158, 88, 94, 0.55); padding: 7px 11px; font-size: 0.72rem; }
+    .btn-del:hover { background: var(--rose-dark); }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .toolbar input {
+      max-width: 280px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    th {
+      color: var(--rose-pale);
+      font-weight: 500;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .badge-ok { background: rgba(91, 126, 104, 0.45); color: #d8f0df; }
+    .badge-no { background: rgba(158, 88, 94, 0.45); color: #ffd6d9; }
+    .badge-pend { background: rgba(255, 255, 255, 0.14); color: var(--rose-pale); }
+
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .msg-feedback {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--rose-pale);
+      min-height: 20px;
+    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-<div class="glass-card">
-  <span class="date-badge">19 • Diciembre • 2026</span>
-  <h1>Carlos & Joselyn</h1>
-  <p class="welcome-text">Nuestros Recuerdos</p>
-  <div id="statusText">SINCRONIZANDO...</div>
+  <div class="container">
+    <div class="header-box">
+      <span>14 de marzo de 2027 • Los Cedros, Jiménez</span>
+      <h1>Yader &amp; Angélica</h1>
+      <p>Administración de invitados y enlaces personalizados</p>
+    </div>
 
-  <a id="download-all-btn" class="btn-action btn-secondary" style="display:none;" href="https://res.cloudinary.com/dhruy6ftj/image/tags/boda_carlos_y_joss.zip" target="_blank" title="Descargar todo el álbum en ZIP">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-    Descargar Álbum
-  </a>
+    <!-- ACCESO CON CLAVE -->
+    <div id="loginSection" class="box login-box">
+      <h2 style="margin-top: 0; font-size: 1.2rem; font-weight: 500; color: var(--rose-pale);">Acceso Privado</h2>
+      <p style="font-size: 0.88rem; margin-bottom: 16px;">Ingresa la clave para gestionar la lista de invitados.</p>
+      <input type="password" id="claveInput" placeholder="Escribe la clave..." onkeydown="if(event.key==='Enter') validarClave()">
+      <button class="btn-add" style="width: 100%; margin-top: 12px;" onclick="validarClave()">Entrar</button>
+      <div id="loginMsg" class="msg-feedback"></div>
+    </div>
 
-  <div id="gallery">
-    <div class="empty-state">
-       <div class="loader"></div>
-       <p>Preparando Galería</p>
-       <span>Conectando con el álbum...</span>
+    <!-- PANEL PRINCIPAL -->
+    <div id="panelSection" class="hidden">
+
+      <!-- RESUMEN -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <strong id="statInvitaciones">0</strong>
+          <small>Invitaciones</small>
+        </div>
+        <div class="stat-card">
+          <strong id="statPasesTotal">0</strong>
+          <small>Pases Totales</small>
+        </div>
+        <div class="stat-card">
+          <strong id="statPasesConfirmados">0</strong>
+          <small>Pases Confirmados</small>
+        </div>
+        <div class="stat-card">
+          <strong id="statDeclinados">0</strong>
+          <small>Declinados</small>
+        </div>
+      </div>
+
+      <!-- AGREGAR INVITADO -->
+      <div class="box">
+        <h2 style="margin: 0 0 14px 0; font-size: 1rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1.4px; color: var(--rose-pale);">Agregar nuevo invitado</h2>
+        <div class="form-grid">
+          <input type="text" id="inputNombre" placeholder="Nombre del invitado o familia (ej. Familia Jiménez)">
+          <input type="number" id="inputPases" placeholder="Pases" min="1" max="20" value="2">
+          <input type="text" id="inputCodigo" placeholder="Código (opcional, se crea solo)">
+          <button class="btn-add" onclick="agregarInvitado()">Agregar</button>
+        </div>
+        <div id="formMsg" class="msg-feedback"></div>
+      </div>
+
+      <!-- TABLA DE INVITADOS -->
+      <div class="box">
+        <div class="toolbar">
+          <input type="text" id="buscarInput" placeholder="Buscar por nombre o código..." oninput="renderTabla()">
+          <button class="btn-edit" onclick="cargarInvitados()">Actualizar lista</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invitado</th>
+                <th>Pases</th>
+                <th>Código</th>
+                <th>Estado</th>
+                <th>Enlace y acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaBody">
+              <tr><td colspan="5">Cargando invitados...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="tableMsg" class="msg-feedback"></div>
+      </div>
+
     </div>
   </div>
-</div>
 
-<button class="btn-update" onclick="loadGallery()" title="Actualizar Galería">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="24"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-</button>
+  <script>
+    const SUPABASE_URL = 'https://xivwjycapgbmvstqmonp.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_ONwOEEIzAHgHKvkBWsUxBQ_ImHINPbq';
+    const INVITACION_BASE = 'https://cali0998.github.io/BodaAngelica/boda.html?c=';
 
-<div id="mediaModal" class="modal">
-  <a id="download-btn" class="download-btn" onclick="shareOrDownload(event)" title="Guardar en carrete">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-  </a>
+    // Cambia esta clave antes de compartir el enlace con los novios
+    const CLAVE_PANEL = 'cedros2027';
 
-  <span class="close-modal" onclick="closeModal()">&times;</span>
-  <div id="modal-content">
-    <button class="nav-btn prev" onclick="move(-1, event)">&#10094;</button>
-    <div id="media-container" style="width:100%; display:flex; justify-content:center;"></div>
-    <button class="nav-btn next" onclick="move(1, event)">&#10095;</button>
-    <div class="counter-text" id="modal-counter"></div>
-  </div>
-</div>
+    let invitadosLista = [];
 
-<script>
-  const cloudName = "dhruy6ftj";
-  const tag = "boda_carlos_y_joss";
-  let items = [];
-  let currentIndex = 0;
+    function validarClave() {
+      const val = document.getElementById('claveInput').value.trim();
+      if (val === CLAVE_PANEL) {
+        sessionStorage.setItem('boda_ya_auth', '1');
+        mostrarPanel();
+      } else {
+        document.getElementById('loginMsg').innerText = 'Clave incorrecta.';
+      }
+    }
 
-  async function loadGallery() {
-    const statusText = document.getElementById('statusText');
-    const container = document.getElementById('gallery');
-    const downloadAllBtn = document.getElementById('download-all-btn');
-    
-    try {
-      const [imgRes, vidRes] = await Promise.allSettled([
-        fetch(`https://res.cloudinary.com/${cloudName}/image/list/v${Date.now()}/${tag}.json`).then(r => r.json()),
-        fetch(`https://res.cloudinary.com/${cloudName}/video/list/v${Date.now()}/${tag}.json`).then(r => r.json()).catch(() => ({resources:[]}))
-      ]);
+    function mostrarPanel() {
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('panelSection').classList.remove('hidden');
+      cargarInvitados();
+    }
 
-      let all = [];
-      if (imgRes.status === 'fulfilled') all = [...all, ...(imgRes.value.resources || [])];
-      if (vidRes.status === 'fulfilled') all = [...all, ...(vidRes.value.resources || [])];
+    if (sessionStorage.getItem('boda_ya_auth') === '1') {
+      mostrarPanel();
+    }
 
-      items = all.sort((a,b) => b.version - a.version).map(m => {
-        const isVid = ['mp4','mov','webm'].includes(m.format.toLowerCase());
-        const type = isVid ? 'video' : 'image';
-        const thumbFormat = isVid ? 'jpg' : m.format;
+    function generarCodigoLimpio(texto, codigoManual) {
+      const base = (codigoManual || texto || 'invitado')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 22);
+      const sufijo = Math.floor(100 + Math.random() * 900);
+      return codigoManual ? base : `${base || 'inv'}-${sufijo}`;
+    }
 
-        return {
-          isVid,
-          format: m.format,
-          thumb: `https://res.cloudinary.com/${cloudName}/${type}/upload/c_thumb,w_400,h_400,g_auto,q_auto:low,f_auto/v${m.version}/${m.public_id}.${thumbFormat}`,
-          full: `https://res.cloudinary.com/${cloudName}/${type}/upload/c_limit,w_1080,f_auto,q_auto:eco/v${m.version}/${m.public_id}.${m.format}`,
-          original: `https://res.cloudinary.com/${cloudName}/${type}/upload/v${m.version}/${m.public_id}.${m.format}`,
-          download: `https://res.cloudinary.com/${cloudName}/${type}/upload/fl_attachment/v${m.version}/${m.public_id}.${m.format}`
-        };
+    async function cargarInvitados() {
+      const tableMsg = document.getElementById('tableMsg');
+      tableMsg.innerText = '';
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/invitados?select=*&order=id.asc`, {
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error('Error al consultar Supabase');
+        invitadosLista = await res.json();
+        actualizarEstadisticas();
+        renderTabla();
+      } catch (err) {
+        document.getElementById('tablaBody').innerHTML = '<tr><td colspan="5">No se pudo cargar la tabla. Revisa los permisos en Supabase.</td></tr>';
+        tableMsg.innerText = err.message;
+      }
+    }
+
+    function actualizarEstadisticas() {
+      let totalPases = 0;
+      let confirmadosPases = 0;
+      let declinadosCount = 0;
+
+      invitadosLista.forEach(inv => {
+        const p = parseInt(inv.pases, 10) || 0;
+        totalPases += p;
+        const est = (inv.estado || '').toLowerCase();
+        if (est.includes('confirmado')) confirmadosPases += p;
+        if (est.includes('declinado')) declinadosCount++;
       });
 
-      if (items.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-            <p>Sé el primero</p>
-            <span>Aún no hay fotos. ¡Sube la primera!</span>
-          </div>`;
-        statusText.innerText = "GALERÍA VACÍA";
-        downloadAllBtn.style.display = 'none';
-      } else {
-        render();
-        statusText.innerText = `${items.length} MOMENTOS COMPARTIDOS`;
-        downloadAllBtn.style.display = 'inline-flex';
-      }
-    } catch (e) { 
-      statusText.innerText = "ERROR AL CONECTAR"; 
+      document.getElementById('statInvitaciones').innerText = invitadosLista.length;
+      document.getElementById('statPasesTotal').innerText = totalPases;
+      document.getElementById('statPasesConfirmados').innerText = confirmadosPases;
+      document.getElementById('statDeclinados').innerText = declinadosCount;
     }
-  }
 
-  function render() {
-    const container = document.getElementById('gallery');
-    container.innerHTML = items.map((m, i) => `
-      <div class="media-card" onclick="openModal(${i})">
-        <img src="${m.thumb}" loading="${i < 12 ? 'eager' : 'lazy'}" ${i < 6 ? 'fetchpriority="high"' : ''} alt="Recuerdo de Boda">
-        ${m.isVid ? `<div class="play-icon">▶</div>` : ''}
-      </div>
-    `).join('');
-  }
+    function renderTabla() {
+      const filtro = (document.getElementById('buscarInput').value || '').toLowerCase().trim();
+      const tbody = document.getElementById('tablaBody');
 
-  function openModal(i) {
-    currentIndex = i;
-    const modal = document.getElementById('mediaModal');
-    modal.style.display = 'flex';
-    renderMedia();
-    setTimeout(() => modal.classList.add('show'), 10);
-  }
+      const filtrados = invitadosLista.filter(inv => {
+        const nom = (inv.nombre || '').toLowerCase();
+        const cod = (inv.codigo || '').toLowerCase();
+        return !filtro || nom.includes(filtro) || cod.includes(filtro);
+      });
 
-  function renderMedia() {
-    const container = document.getElementById('media-container');
-    const m = items[currentIndex];
-    
-    container.innerHTML = m.isVid ? 
-      `<video class="modal-media" src="${m.full}" controls autoplay playsinline onerror="this.src='${m.original}'" style="background: black;"></video>` :
-      `<img class="modal-media" src="${m.full}" onerror="this.src='${m.original}'" fetchpriority="high">`;
-    
-    document.getElementById('modal-counter').innerText = `${currentIndex + 1} / ${items.length}`;
-    document.getElementById('download-btn').href = m.download;
-    
-    preload((currentIndex + 1) % items.length);
-    preload((currentIndex - 1 + items.length) % items.length);
-  }
+      if (filtrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5">No hay invitados que coincidan.</td></tr>';
+        return;
+      }
 
-  function preload(idx) {
-    const m = items[idx];
-    if(m && !m.isVid) { const img = new Image(); img.src = m.full; }
-  }
+      tbody.innerHTML = filtrados.map(inv => {
+        const est = (inv.estado || 'Pendiente');
+        const estLower = est.toLowerCase();
+        let badgeClass = 'badge-pend';
+        if (estLower.includes('confirmado')) badgeClass = 'badge-ok';
+        else if (estLower.includes('declinado')) badgeClass = 'badge-no';
 
-  function move(dir, e) {
-    if(e) e.stopPropagation();
-    currentIndex = (currentIndex + dir + items.length) % items.length;
-    renderMedia();
-  }
+        const link = `${INVITACION_BASE}${encodeURIComponent(inv.codigo)}`;
 
-  function closeModal() {
-    const modal = document.getElementById('mediaModal');
-    modal.classList.remove('show');
-    setTimeout(() => { modal.style.display = 'none'; document.getElementById('media-container').innerHTML = ''; }, 300);
-  }
+        return `
+          <tr>
+            <td><strong>${escapeHtml(inv.nombre || '')}</strong></td>
+            <td>${escapeHtml(String(inv.pases ?? ''))}</td>
+            <td><code>${escapeHtml(inv.codigo || '')}</code></td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(est)}</span></td>
+            <td>
+              <div class="actions-cell">
+                <button class="btn-copy" onclick="copiarLink('${escapeAttr(link)}', this)">Copiar link</button>
+                <button class="btn-edit" onclick="editarInvitado('${escapeAttr(inv.codigo)}', '${escapeAttr(inv.nombre)}', ${parseInt(inv.pases, 10) || 1})">Editar</button>
+                <button class="btn-del" onclick="eliminarInvitado('${escapeAttr(inv.codigo)}', '${escapeAttr(inv.nombre)}')">Quitar</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
 
-  document.getElementById('modal-content').onclick = (e) => { if(e.target.id === 'modal-content') closeModal(); };
+    async function agregarInvitado() {
+      const nombre = document.getElementById('inputNombre').value.trim();
+      const pases = parseInt(document.getElementById('inputPases').value, 10) || 1;
+      const codigoRaw = document.getElementById('inputCodigo').value.trim();
+      const formMsg = document.getElementById('formMsg');
 
-  // LÓGICA DE COMPARTIR/GUARDAR
-  async function shareOrDownload(e) {
-    e.preventDefault();
-    const m = items[currentIndex];
-    const btn = document.getElementById('download-btn');
-    
-    const originalIcon = btn.innerHTML;
-    btn.innerHTML = '<div style="width:18px;height:18px;border:2px solid transparent;border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;"></div>';
-    btn.style.pointerEvents = 'none';
+      if (!nombre) {
+        formMsg.innerText = 'Escribe el nombre del invitado.';
+        return;
+      }
 
-    try {
-      const response = await fetch(m.original);
-      const blob = await response.blob();
-      const file = new File([blob], `Boda_Carlos_y_Joselyn.${m.format}`, { type: blob.type });
+      const codigo = generarCodigoLimpio(nombre, codigoRaw);
+      if (!codigo) {
+        formMsg.innerText = 'El código no es válido.';
+        return;
+      }
 
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: 'Recuerdo de Boda',
+      formMsg.innerText = 'Guardando invitado...';
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/invitados`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Prefer': 'return=representation'
+          },
+          body: JSON.stringify({
+            nombre: nombre,
+            pases: pases,
+            codigo: codigo,
+            estado: 'Pendiente'
+          })
         });
-      } else {
-        window.open(m.download, '_blank');
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || 'No se pudo guardar');
+        }
+
+        document.getElementById('inputNombre').value = '';
+        document.getElementById('inputCodigo').value = '';
+        formMsg.innerText = `Agregado: ${nombre} (código: ${codigo})`;
+        await cargarInvitados();
+      } catch (err) {
+        formMsg.innerText = `Error al agregar: ${err.message}`;
       }
-    } catch (error) {
-      window.open(m.download, '_blank');
-    } finally {
-      btn.innerHTML = originalIcon;
-      btn.style.pointerEvents = 'auto';
     }
-  }
 
-  // CONTROL TÁCTIL
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let isSwiping = false;
-  const modalElement = document.getElementById('mediaModal');
+    async function editarInvitado(codigo, nombreActual, pasesActual) {
+      const nuevoNombre = prompt('Nuevo nombre del invitado:', nombreActual);
+      if (nuevoNombre === null) return;
+      const nuevoNombreLimpio = nuevoNombre.trim();
+      if (!nuevoNombreLimpio) return;
 
-  modalElement.addEventListener('touchstart', e => {
-    if (e.touches.length > 1) { isSwiping = false; return; }
-    isSwiping = true;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, {passive: true});
+      const nuevosPasesStr = prompt('Cantidad de pases:', String(pasesActual));
+      if (nuevosPasesStr === null) return;
+      const nuevosPases = parseInt(nuevosPasesStr, 10);
+      if (isNaN(nuevosPases) || nuevosPases < 1) return;
 
-  modalElement.addEventListener('touchend', e => {
-    if(!modalElement.classList.contains('show') || !isSwiping) return;
-    if (e.changedTouches.length > 1) return;
-
-    const diffX = touchStartX - e.changedTouches[0].clientX;
-    const diffY = touchStartY - e.changedTouches[0].clientY;
-
-    if (Math.abs(diffX) > 70 && Math.abs(diffX) > Math.abs(diffY)) {
-      move(diffX > 0 ? 1 : -1);
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/invitados?codigo=eq.${encodeURIComponent(codigo)}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            nombre: nuevoNombreLimpio,
+            pases: nuevosPases
+          })
+        });
+        if (!res.ok) throw new Error('No se pudo actualizar');
+        await cargarInvitados();
+      } catch (err) {
+        document.getElementById('tableMsg').innerText = `Error al editar: ${err.message}`;
+      }
     }
-    isSwiping = false;
-  }, {passive: true});
 
-  window.onload = loadGallery;
-  setInterval(loadGallery, 60000);
-</script>
+    async function eliminarInvitado(codigo, nombre) {
+      if (!confirm(`¿Quitar a "${nombre}" (${codigo}) de la lista?`)) return;
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/invitados?codigo=eq.${encodeURIComponent(codigo)}`, {
+          method: 'DELETE',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Prefer': 'return=minimal'
+          }
+        });
+        if (!res.ok) throw new Error('No se pudo eliminar');
+        await cargarInvitados();
+      } catch (err) {
+        document.getElementById('tableMsg').innerText = `Error al quitar: ${err.message}`;
+      }
+    }
+
+    function copiarLink(url, btnEl) {
+      navigator.clipboard.writeText(url).then(() => {
+        const textoOriginal = btnEl.innerText;
+        btnEl.innerText = '¡Copiado!';
+        setTimeout(() => { btnEl.innerText = textoOriginal; }, 1600);
+      }).catch(() => {
+        prompt('Copia este enlace:', url);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+  </script>
 </body>
 </html>
