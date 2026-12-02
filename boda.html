@@ -71,7 +71,7 @@
        ENCUADRES EXACTOS Y POSICIÓN DE TARJETAS SEGÚN CADA SECCIÓN
        ============================================================== */
     .hero { 
-      background-position: 48% 32% !important; 
+      background-position: 50% 48% !important; 
     }
 
     .seccion-pase { 
@@ -135,7 +135,7 @@
       align-items: flex-start; 
       justify-content: center; 
       padding-left: 7%; 
-      background-position: 50% 48% !important; 
+      background-position: 48% 32% !important; 
       -webkit-mask-image: linear-gradient(to top, black 88%, transparent 100%); 
       mask-image: linear-gradient(to top, black 88%, transparent 100%); 
     } 
@@ -571,7 +571,7 @@
       .hero {
         justify-content: flex-end !important;
         padding-bottom: 11vh !important;
-        background-position: 48% 26% !important;
+        background-position: 50% 48% !important;
       }
 
       section:not(.hero) {
@@ -587,7 +587,7 @@
       .seccion-vestimenta { background-position: 50% 24% !important; }
       .seccion-regalos { background-position: 50% 20% !important; }
       .seccion-qr { background-position: 52% 24% !important; }
-      .seccion-final { background-position: 50% 48% !important; }
+      .seccion-final { background-position: 48% 26% !important; }
       
       section .overlay {
         background: linear-gradient(
@@ -944,11 +944,10 @@
   </div>
 
   <script>
-    // Slot 5 (Código de vestimenta): recibe la foto de la última sección (181)
-    // Slot 7 (QR): recibe la foto que estaba en Código de vestimenta (162)
-    // Slot 8 (Última sección): recibe la foto que estaba en QR (164)
+    // Slot 0 (Primera sección / Portada): recibe la foto de la última sección (164)
+    // Slot 8 (Última sección): recibe la foto que estaba en la primera sección (171)
     const PHOTO_SLOTS = [
-      { num: 5,  orig: '171',    focus: '48% 32%', fallback: 'Foto2.webp'  },
+      { num: 8,  orig: '164',    focus: '50% 48%', fallback: 'Foto4.webp'  },
       { num: 3,  orig: '162',    focus: '52% 28%', fallback: 'Foto1.webp'  },
       { num: 1,  orig: '1601.1', focus: '50% 25%', fallback: 'Foto10.webp' },
       { num: 6,  orig: '180',    focus: '55% 52%', fallback: 'Foto13.webp' },
@@ -956,7 +955,7 @@
       { num: 10, orig: '181',    focus: '50% 28%', fallback: 'Foto3.webp'  },
       { num: 9,  orig: '177',    focus: '50% 24%', fallback: 'Foto14.webp' },
       { num: 3,  orig: '162',    focus: '52% 28%', fallback: 'Foto1.webp'  },
-      { num: 8,  orig: '164',    focus: '50% 48%', fallback: 'Foto4.webp'  },
+      { num: 5,  orig: '171',    focus: '48% 32%', fallback: 'Foto2.webp'  },
       { num: 7,  orig: '161',    focus: '50% 52%', fallback: 'Foto3.webp'  }
     ];
 
