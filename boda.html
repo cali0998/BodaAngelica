@@ -944,7 +944,7 @@
   </div>
 
   <script>
-    // Slot 5 (Código de vestimenta): Sin título-162.jpg (num: 3, orig: '162')[cite: 10]
+    // Slot 5 (Código de vestimenta): Sin título-162.jpg (num: 3, orig: '162')
     const PHOTO_SLOTS = [
       { num: 5,  orig: '171',    focus: '48% 32%', fallback: 'Foto2.webp'  },
       { num: 3,  orig: '162',    focus: '52% 28%', fallback: 'Foto1.webp'  },
@@ -988,7 +988,9 @@
       const slot = PHOTO_SLOTS[slotIndex];
 
       return new Promise((resolve) => {
-        const primaryUrl = buildUrlByPattern(slot, preferredPatternIndex);
+        const primaryUrl = slotIndex === 5
+          ? encodeURI(`Sin t\u00edtulo-${slot.orig}.jpg`)
+          : buildUrlByPattern(slot, preferredPatternIndex);
         const fastProbe = new Image();
         fastProbe.decoding = 'async';
         fastProbe.onload = () => {
@@ -997,7 +999,7 @@
         };
         fastProbe.onerror = () => {
           let settled = false;
-          const patterns = [0, 1, 2, 3, 4, 5, 6];
+          const patterns = [4, 5, 0, 1, 2, 3, 6];
           let remaining = patterns.length;
           patterns.forEach(pIdx => {
             const url = buildUrlByPattern(slot, pIdx);
@@ -1006,7 +1008,7 @@
             img.onload = () => {
               if (!settled) {
                 settled = true;
-                preferredPatternIndex = pIdx;
+                if (slotIndex !== 5) preferredPatternIndex = pIdx;
                 resolvedSlotCache[slotIndex] = url;
                 resolve(url);
               }
