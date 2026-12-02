@@ -111,7 +111,7 @@
       align-items: flex-start; 
       justify-content: center; 
       padding-left: 7%; 
-      background-position: 52% 28% !important; 
+      background-position: 50% 28% !important; 
     } 
 
     .seccion-regalos { 
@@ -127,7 +127,7 @@
       align-items: flex-start; 
       justify-content: center; 
       padding-left: 7%; 
-      background-position: 50% 48% !important; 
+      background-position: 52% 28% !important; 
     } 
 
     .seccion-final { 
@@ -135,7 +135,7 @@
       align-items: flex-start; 
       justify-content: center; 
       padding-left: 7%; 
-      background-position: 50% 28% !important; 
+      background-position: 50% 48% !important; 
       -webkit-mask-image: linear-gradient(to top, black 88%, transparent 100%); 
       mask-image: linear-gradient(to top, black 88%, transparent 100%); 
     } 
@@ -584,10 +584,10 @@
       .seccion-lugar { background-position: 50% 22% !important; }
       .seccion-itinerario { background-position: 55% 46% !important; }
       .seccion-nosotros { background-position: 55% 20% !important; }
-      .seccion-vestimenta { background-position: 52% 24% !important; }
+      .seccion-vestimenta { background-position: 50% 24% !important; }
       .seccion-regalos { background-position: 50% 20% !important; }
-      .seccion-qr { background-position: 50% 48% !important; }
-      .seccion-final { background-position: 50% 24% !important; }
+      .seccion-qr { background-position: 52% 24% !important; }
+      .seccion-final { background-position: 50% 48% !important; }
       
       section .overlay {
         background: linear-gradient(
@@ -944,17 +944,19 @@
   </div>
 
   <script>
-    // Slot 5 (Código de vestimenta): Sin título-162.jpg (num: 3, orig: '162')
+    // Slot 5 (Código de vestimenta): recibe la foto de la última sección (181)
+    // Slot 7 (QR): recibe la foto que estaba en Código de vestimenta (162)
+    // Slot 8 (Última sección): recibe la foto que estaba en QR (164)
     const PHOTO_SLOTS = [
       { num: 5,  orig: '171',    focus: '48% 32%', fallback: 'Foto2.webp'  },
       { num: 3,  orig: '162',    focus: '52% 28%', fallback: 'Foto1.webp'  },
       { num: 1,  orig: '1601.1', focus: '50% 25%', fallback: 'Foto10.webp' },
       { num: 6,  orig: '180',    focus: '55% 52%', fallback: 'Foto13.webp' },
       { num: 2,  orig: '178',    focus: '55% 22%', fallback: 'Foto11.webp' },
-      { num: 3,  orig: '162',    focus: '52% 28%', fallback: 'Foto1.webp'  },
-      { num: 9,  orig: '177',    focus: '50% 24%', fallback: 'Foto14.webp' },
-      { num: 8,  orig: '164',    focus: '50% 48%', fallback: 'Foto4.webp'  },
       { num: 10, orig: '181',    focus: '50% 28%', fallback: 'Foto3.webp'  },
+      { num: 9,  orig: '177',    focus: '50% 24%', fallback: 'Foto14.webp' },
+      { num: 3,  orig: '162',    focus: '52% 28%', fallback: 'Foto1.webp'  },
+      { num: 8,  orig: '164',    focus: '50% 48%', fallback: 'Foto4.webp'  },
       { num: 7,  orig: '161',    focus: '50% 52%', fallback: 'Foto3.webp'  }
     ];
 
@@ -988,7 +990,7 @@
       const slot = PHOTO_SLOTS[slotIndex];
 
       return new Promise((resolve) => {
-        const primaryUrl = slotIndex === 5
+        const primaryUrl = slotIndex === 7
           ? encodeURI(`Sin t\u00edtulo-${slot.orig}.jpg`)
           : buildUrlByPattern(slot, preferredPatternIndex);
         const fastProbe = new Image();
@@ -999,7 +1001,7 @@
         };
         fastProbe.onerror = () => {
           let settled = false;
-          const patterns = [4, 5, 0, 1, 2, 3, 6];
+          const patterns = slotIndex === 7 ? [4, 5, 0, 1, 2, 3, 6] : [0, 1, 2, 3, 4, 5, 6];
           let remaining = patterns.length;
           patterns.forEach(pIdx => {
             const url = buildUrlByPattern(slot, pIdx);
@@ -1008,7 +1010,7 @@
             img.onload = () => {
               if (!settled) {
                 settled = true;
-                if (slotIndex !== 5) preferredPatternIndex = pIdx;
+                if (slotIndex !== 7) preferredPatternIndex = pIdx;
                 resolvedSlotCache[slotIndex] = url;
                 resolve(url);
               }
