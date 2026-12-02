@@ -198,10 +198,23 @@
       display: block;
     }
 
+    .novios-firma {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.55rem;
+      color: var(--rose-pale);
+      line-height: 1.25;
+      margin: 6px 0;
+    }
+
+    .novios-firma span {
+      display: block;
+      white-space: nowrap;
+    }
+
     /* ==============================================================
        TIPOGRAFÍA UNIFICADA (GREAT VIBES + POPPINS)
        ============================================================== */
-    h1, h2, h3, p, .floating-text, .time-box span, .time-box p, .tl-title {
+    h1, h2, h3, p, .floating-text, .time-box span, .time-box p, .tl-title, .novios-firma {
       text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.88), 0px 0px 4px rgba(0, 0, 0, 0.75);
     }
 
@@ -604,6 +617,10 @@
         width: 100%;
         max-width: 96%;
       }
+
+      .novios-firma {
+        font-size: 2.15rem;
+      }
       
       .floating-text { 
         position: relative !important; 
@@ -927,10 +944,10 @@
       <p style="font-size: 0.96rem; margin-top: 6px; margin-bottom: 4px;">
         Con todo nuestro amor,
       </p>
-      <div style="font-family: 'Great Vibes', cursive; font-size: 2.75rem; color: var(--rose-pale); line-height: 1.25; margin: 6px 0;">
-        Yader Betanco Valle<br>
-        &amp;<br>
-        Angélica Calderón Quirós.
+      <div class="novios-firma">
+        <span>Yader Betanco Valle</span>
+        <span>&amp;</span>
+        <span>Angélica Calderón Quirós.</span>
       </div>
       <svg class="rings-icon" viewBox="0 0 150 36"><use href="#rings-minimal"/></svg>
     </div>
@@ -944,8 +961,6 @@
   </div>
 
   <script>
-    // Slot 0 (Nos elegimos hoy y siempre): recibe la foto que estaba en Deseamos que puedas acompañarnos (171)
-    // Slot 8 (Deseamos que puedas acompañarnos): recibe la foto que estaba en Nos elegimos hoy y siempre (164)
     const PHOTO_SLOTS = [
       { num: 5,  orig: '171',    focus: '48% 32%', fallback: 'Foto2.webp'  },
       { num: 3,  orig: '162',    focus: '52% 28%', fallback: 'Foto1.webp'  },
