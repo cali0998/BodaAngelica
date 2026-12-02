@@ -683,7 +683,7 @@
     </defs>
   </svg>
 
-  <audio id="bg-music" loop preload="none">
+  <audio id="bg-music" loop preload="auto">
     <source src="musica.mp3" type="audio/mpeg">
     <source src="musica.mp3.mp3" type="audio/mpeg">
   </audio>
@@ -883,7 +883,7 @@
       <div class="fine-divider"></div>
       <p style="letter-spacing: 1.5px; font-weight: 500; color: var(--rose-pale); font-size: 1.15rem; text-transform: uppercase;">Semi formal / Casual</p>
       <p>Si deseas sumarte a la estética de nuestra celebración, te sugerimos vestir con tonalidades de nuestra paleta de colores. Tu comodidad es lo más importante.</p>
-      <img src="paleta.png?v=24" loading="lazy" decoding="async" alt="Paleta de Colores" class="paleta-img">
+      <img src="paleta.png?v=25" loading="lazy" decoding="async" alt="Paleta de Colores" class="paleta-img">
     </div>
   </section>
 
@@ -941,9 +941,6 @@
   </div>
 
   <script>
-    // Slot 0 (Portada): 171
-    // Slot 1 (Invitado especial): recibe la foto que antes estaba en Vestimenta (162)
-    // Slot 5 (Código de vestimenta): recibe la foto que antes estaba en Invitado especial (166)
     const PHOTO_SLOTS = [
       { num: 5,  orig: '171',    focus: '48% 32%', fallback: 'Foto2.webp'  },
       { num: 3,  orig: '162',    focus: '50% 52%', fallback: 'Foto1.webp'  },
@@ -1419,8 +1416,10 @@
       document.getElementById("seconds").innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
     }, 1000);
 
+    // --- CONTROL DE MÚSICA (INTENTO INMEDIATO + PRIMER GESTO / DESLIZAMIENTO) ---
     const bgMusic = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-btn');
+    bgMusic.preload = 'auto';
 
     function updateMusicUI() {
       if (!bgMusic.paused) {
@@ -1430,6 +1429,21 @@
         musicBtn.classList.remove('playing');
         musicBtn.innerText = '🔇';
       }
+    }
+
+    function intentarReproducir() {
+      if (!bgMusic.paused) {
+        updateMusicUI();
+        return Promise.resolve(true);
+      }
+      return bgMusic.play().then(() => {
+        updateMusicUI();
+        limpiarListenersMusica();
+        return true;
+      }).catch(() => {
+        updateMusicUI();
+        return false;
+      });
     }
 
     function toggleMusic(e) {
@@ -1442,18 +1456,29 @@
       }
     }
 
-    function startMusicOnFirstInteraction() {
-      if (bgMusic.paused) {
-        bgMusic.play().then(() => {
-          updateMusicUI();
-          document.removeEventListener('click', startMusicOnFirstInteraction);
-          document.removeEventListener('touchstart', startMusicOnFirstInteraction);
-        }).catch(() => {});
-      }
+    const eventosActivacion = ['click', 'touchstart', 'touchmove', 'pointerdown', 'scroll', 'keydown'];
+
+    function limpiarListenersMusica() {
+      eventosActivacion.forEach(evt => {
+        window.removeEventListener(evt, intentarReproducir, { passive: true });
+        document.removeEventListener(evt, intentarReproducir, { passive: true });
+      });
     }
 
-    document.addEventListener('click', startMusicOnFirstInteraction);
-    document.addEventListener('touchstart', startMusicOnFirstInteraction, { passive: true });
+    eventosActivacion.forEach(evt => {
+      window.addEventListener(evt, intentarReproducir, { passive: true });
+      document.addEventListener(evt, intentarReproducir, { passive: true });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      intentarReproducir();
+    });
+    window.addEventListener('load', () => {
+      intentarReproducir();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) intentarReproducir();
+    });
 
   </script>
 </body>
