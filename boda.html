@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Boda Yader & Angélica</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -883,7 +886,7 @@
       <div class="fine-divider"></div>
       <p style="letter-spacing: 1.5px; font-weight: 500; color: var(--rose-pale); font-size: 1.15rem; text-transform: uppercase;">Semi formal / Casual</p>
       <p>Si deseas sumarte a la estética de nuestra celebración, te sugerimos vestir con tonalidades de nuestra paleta de colores. Tu comodidad es lo más importante.</p>
-      <img src="paleta.png?v=25" loading="lazy" decoding="async" alt="Paleta de Colores" class="paleta-img">
+      <img src="paleta.png" id="paletaImg" loading="lazy" decoding="async" alt="Paleta de Colores" class="paleta-img">
     </div>
   </section>
 
@@ -907,7 +910,7 @@
       <div class="fine-divider"></div>
       <p>Escanea este código QR o toca el botón para subir todas las fotos y videos que tomes durante la celebración.</p>
       <a href="https://cali0998.github.io/BodaAngelica/index.html" target="_blank" class="qr-link">
-        <img src="QRNUEVO.png" loading="lazy" alt="QR Photos">
+        <img src="QRNUEVO.png" id="qrImg" loading="lazy" alt="QR Photos">
       </a>
       <br>
       <a href="https://cali0998.github.io/BodaAngelica/index.html" target="_blank" class="btn">Subir Fotos Directamente</a>
@@ -953,6 +956,13 @@
       { num: 10, orig: '181',    focus: '50% 28%', fallback: 'Foto3.webp'  },
       { num: 7,  orig: '161',    focus: '50% 52%', fallback: 'Foto3.webp'  }
     ];
+
+    // Actualización automática de recursos sin tener que poner ?v= en el navegador
+    const cacheBuster = Date.now();
+    const paletaEl = document.getElementById('paletaImg');
+    if (paletaEl) paletaEl.src = `paleta.png?t=${cacheBuster}`;
+    const qrEl = document.getElementById('qrImg');
+    if (qrEl) qrEl.src = `QRNUEVO.png?t=${cacheBuster}`;
 
     const resolvedSlotCache = {};
     let preferredPatternIndex = 0;
