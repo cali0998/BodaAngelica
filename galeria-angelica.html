@@ -4,27 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Galería • Yader &amp; Angélica</title>
-  
+
   <link rel="preconnect" href="https://res.cloudinary.com">
   <link rel="dns-prefetch" href="https://res.cloudinary.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
+
+  <!-- ÚNICAMENTE 2 TIPOGRAFÍAS: Great Vibes y Poppins -->
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
-      --white-ivory: #fdfbf9;
-      --rose-pastel: #f7b5bc;
-      --rose-dusty: #e38a92;
-      --coral: #fb7668;
-      --eucalyptus: #8b9c85;
-      --eucalyptus-dark: #5b7e68;
-      --petrol-blue: #094f6d;
-      --camel: #b6855a;
-      --terracotta: #a75538;
-      --forest-dark: #142218;
-      --forest-mid: #1d3023;
+      --pure-white: #ffffff;
+      --ivory-soft: #fdfbf9;
+      --forest-green: #23442e;
+      --eucalyptus-mid: #5b7e68;
+      --eucalyptus-mint: #89a894;
+      --eucalyptus-pale: #dce8df;
+      --blush-peach: #eb9f96;
+      --mauve-rose: #c47d87;
+      --rose-pale: #f5d7d4;
+      --berry-wine: #6b353e;
+      --charcoal-ink: #1e2420;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
@@ -32,81 +33,151 @@
     body {
       font-family: 'Poppins', sans-serif;
       font-weight: 300;
-      background: linear-gradient(180deg, var(--forest-mid) 0%, var(--forest-dark) 100%);
+      background-color: var(--ivory-soft);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(245, 215, 212, 0.85) 0%, transparent 48%),
+        radial-gradient(circle at 88% 15%, rgba(220, 232, 223, 0.9) 0%, transparent 50%),
+        radial-gradient(circle at 18% 85%, rgba(137, 168, 148, 0.45) 0%, transparent 52%),
+        radial-gradient(circle at 85% 84%, rgba(235, 159, 150, 0.55) 0%, transparent 50%),
+        linear-gradient(135deg, #fdfbf9 0%, #e4efe7 48%, #fae3e0 100%);
       background-attachment: fixed;
-      color: var(--white-ivory);
-      min-height: 100vh;
+      color: var(--charcoal-ink);
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 32px 16px 100px 16px;
+      padding: 28px 16px 100px 16px;
+      position: relative;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    .glass-card {
-      background: rgba(20, 34, 24, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(139, 156, 133, 0.45);
-      border-radius: 28px;
-      padding: 40px 22px;
-      text-align: center;
-      max-width: 920px;
+    .bg-silk-waves {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-      position: relative;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
     }
 
-    .glass-card::before {
+    .bg-botanical {
+      position: fixed;
+      width: 340px;
+      height: 420px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .botanical-tl { top: -25px; left: -25px; transform: scaleX(-1); }
+    .botanical-br { bottom: -25px; right: -25px; }
+
+    .stationery-card {
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 28px;
+      padding: 42px 24px 38px 24px;
+      text-align: center;
+      max-width: 880px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+      box-shadow:
+        0 20px 50px rgba(35, 68, 46, 0.12),
+        0 4px 15px rgba(196, 125, 135, 0.1);
+      border: 1.5px solid rgba(235, 159, 150, 0.55);
+    }
+
+    .stationery-card::after {
       content: "";
       position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 110px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--rose-pastel), var(--eucalyptus), var(--terracotta));
+      inset: 9px;
+      border-radius: 21px;
+      border: 1px solid rgba(137, 168, 148, 0.45);
+      pointer-events: none;
+    }
+
+    .botanical-crest {
+      width: 220px;
+      height: 48px;
+      margin: 0 auto 6px auto;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .date-badge {
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--eucalyptus-mid);
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+      position: relative;
+      z-index: 2;
     }
 
     h1 {
       font-family: 'Great Vibes', cursive;
-      font-size: 4.3rem;
-      color: var(--rose-pastel);
-      margin: 4px 0 6px;
+      font-size: 4rem;
+      color: var(--forest-green);
+      margin: 2px 0;
       font-weight: 400;
-      line-height: 1.06;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.88), 0px 0px 4px rgba(0, 0, 0, 0.75);
+      line-height: 1.08;
+      position: relative;
+      z-index: 2;
     }
-    
-    .date-badge {
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--white-ivory);
-      margin-bottom: 16px;
+
+    .rings-icon {
+      width: 195px;
+      height: 42px;
+      margin: 2px auto 6px auto;
       display: block;
-      font-weight: 400;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.88), 0px 0px 4px rgba(0, 0, 0, 0.75);
+      position: relative;
+      z-index: 2;
+    }
+
+    .fine-divider {
+      width: 130px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blush-peach), transparent);
+      margin: 8px auto 14px auto;
+      position: relative;
+      z-index: 2;
+    }
+    .fine-divider::after {
+      content: '✦';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--mauve-rose);
+      background: #ffffff;
+      font-size: 11px;
+      padding: 0 6px;
     }
 
     .welcome-text {
-      font-size: 15px;
-      font-weight: 300;
-      line-height: 1.65;
-      color: var(--white-ivory);
+      font-family: 'Poppins', sans-serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--berry-wine);
       margin-bottom: 8px;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.88), 0px 0px 4px rgba(0, 0, 0, 0.75);
+      position: relative;
+      z-index: 2;
     }
-    
+
     #statusText {
       font-size: 11px;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: var(--eucalyptus);
-      margin-bottom: 22px;
-      font-weight: 500;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.88), 0px 0px 4px rgba(0, 0, 0, 0.75);
+      color: var(--eucalyptus-mid);
+      margin-bottom: 20px;
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
     }
 
     .btn-action {
@@ -114,49 +185,52 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      height: 44px;
-      padding: 0 26px;
-      border-radius: 30px;
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 50px;
       font-weight: 500;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
       font-size: 11px;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       text-decoration: none;
       margin-bottom: 22px;
       font-family: 'Poppins', sans-serif;
+      color: #ffffff;
+      position: relative;
+      z-index: 2;
     }
+    .btn-action:active { transform: scale(0.96); }
 
     .btn-secondary {
-      background: var(--eucalyptus-dark);
-      border: 1px solid var(--eucalyptus);
-      color: var(--white-ivory);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(135deg, var(--blush-peach) 0%, var(--mauve-rose) 55%, var(--berry-wine) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 22px rgba(196, 125, 135, 0.28);
     }
-
-    .btn-secondary:hover { background: var(--terracotta); border-color: var(--rose-pastel); }
-    .btn-secondary:active { transform: scale(0.96); }
+    .btn-secondary:hover { box-shadow: 0 12px 26px rgba(196, 125, 135, 0.38); }
 
     #gallery {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       width: 100%;
+      position: relative;
+      z-index: 2;
       transform: translateZ(0);
     }
-    
+
     .media-card {
       aspect-ratio: 1 / 1;
-      background: rgba(20, 34, 24, 0.55);
-      border-radius: 12px;
+      background: var(--ivory-soft);
+      border-radius: 14px;
       overflow: hidden;
       position: relative;
-      border: 1px solid rgba(139, 156, 133, 0.32);
+      border: 1.5px solid rgba(235, 159, 150, 0.5);
       content-visibility: auto;
       contain-intrinsic-size: 100px 100px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 16px rgba(35, 68, 46, 0.12);
     }
 
     .media-card img {
@@ -168,24 +242,24 @@
     }
 
     .media-card:hover img { transform: scale(1.04); }
-    
+
     .play-icon {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      background: var(--terracotta);
-      border: 1px solid var(--rose-pastel);
+      background: rgba(35, 68, 46, 0.85);
+      border: 1.5px solid #ffffff;
       border-radius: 50%;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--white-ivory);
+      color: #ffffff;
       padding-left: 3px;
       font-size: 15px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 14px rgba(35, 68, 46, 0.35);
     }
 
     .empty-state {
@@ -194,43 +268,43 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 40px 10px;
+      padding: 36px 12px;
       text-align: center;
+      background: var(--ivory-soft);
+      border: 1px solid rgba(137, 168, 148, 0.4);
+      border-radius: 20px;
     }
-    .empty-state svg { width: 48px; height: 48px; margin-bottom: 14px; color: var(--rose-pastel); }
-    .empty-state p {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.4rem;
-      color: var(--rose-pastel);
-      margin-bottom: 4px;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.88), 0px 0px 4px rgba(0, 0, 0, 0.75);
-    }
-    .empty-state span {
-      font-size: 0.9rem;
-      color: var(--white-ivory);
-      opacity: 0.85;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.88), 0px 0px 4px rgba(0, 0, 0, 0.75);
+    .empty-state svg { width: 46px; height: 46px; margin-bottom: 12px; color: var(--eucalyptus-mid); }
+    .empty-state p { font-family: 'Great Vibes', cursive; font-size: 2.3rem; color: var(--forest-green); margin-bottom: 4px; }
+    .empty-state span { font-size: 0.9rem; color: var(--berry-wine); }
+
+    .botanical-footer {
+      width: 170px;
+      height: 32px;
+      margin: 22px auto 0 auto;
+      display: block;
+      position: relative;
+      z-index: 2;
     }
 
     .btn-update {
       position: fixed;
-      bottom: 24px;
+      bottom: 26px;
       right: 22px;
-      background: var(--eucalyptus-dark);
-      width: 54px;
-      height: 54px;
+      background: linear-gradient(135deg, var(--eucalyptus-mid) 0%, var(--forest-green) 100%);
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      border: 1.5px solid var(--rose-pastel);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 24px rgba(35, 68, 46, 0.3);
       z-index: 99;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--white-ivory);
+      color: #ffffff;
       cursor: pointer;
-      transition: transform 0.25s ease, background 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .btn-update:hover { background: var(--terracotta); }
     .btn-update:active { transform: scale(0.92) rotate(120deg); }
 
     .modal {
@@ -238,7 +312,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(20, 34, 24, 0.96);
+      background: rgba(20, 34, 24, 0.94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       align-items: center;
@@ -249,13 +323,14 @@
     .modal.show { opacity: 1; display: flex; }
 
     #modal-content { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
-    
+
     .modal-media {
       max-width: 92%;
       max-height: 80vh;
       object-fit: contain;
-      border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      border-radius: 14px;
+      border: 2px solid rgba(245, 215, 212, 0.75);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
       transform: translateZ(0);
       animation: fadeIn 0.25s ease;
     }
@@ -265,12 +340,12 @@
     .nav-btn {
       position: absolute;
       bottom: 36px;
-      background: var(--eucalyptus-dark);
-      color: var(--white-ivory);
-      width: 52px;
-      height: 46px;
-      border: 1px solid var(--eucalyptus);
-      border-radius: 26px;
+      background: linear-gradient(135deg, var(--eucalyptus-mid) 0%, var(--forest-green) 100%);
+      color: #ffffff;
+      width: 56px;
+      height: 48px;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border-radius: 50px;
       font-size: 18px;
       z-index: 10;
       display: flex;
@@ -280,41 +355,40 @@
       transition: all 0.2s;
       cursor: pointer;
     }
-    .nav-btn:hover { background: var(--terracotta); border-color: var(--rose-pastel); }
-    .nav-btn:active { background: var(--rose-dusty); transform: scale(0.94); }
+    .nav-btn:active { transform: scale(0.94); }
     .prev { left: 20px; } .next { right: 20px; }
-    
+
     @media (max-width: 600px) {
       h1 { font-size: 3.5rem; }
-      .glass-card { padding: 34px 16px; border-radius: 24px; }
+      .stationery-card { padding: 36px 18px 34px 18px; }
+      .bg-botanical { width: 240px; height: 300px; opacity: 0.85; }
     }
 
     @media (min-width: 600px) {
-      .glass-card { padding: 48px 38px; }
+      .stationery-card { padding: 48px 36px 42px 36px; }
       .nav-btn { top: 50%; bottom: auto; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; }
       .prev { left: 28px; } .next { right: 28px; }
-      #gallery { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; }
+      #gallery { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; }
     }
 
     .close-modal {
       position: absolute;
       top: 22px;
-      right: 26px;
+      right: 24px;
       font-size: 40px;
-      color: var(--white-ivory);
+      color: #ffffff;
       z-index: 11;
       cursor: pointer;
       transition: color 0.2s;
       line-height: 1;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.88);
     }
-    .close-modal:hover { color: var(--rose-pastel); }
-    
+    .close-modal:hover { color: var(--blush-peach); }
+
     .download-btn {
       position: absolute;
       top: 22px;
-      left: 26px;
-      color: var(--white-ivory);
+      left: 24px;
+      color: #ffffff;
       z-index: 11;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -322,234 +396,317 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--eucalyptus-dark);
-      border: 1px solid var(--eucalyptus);
+      background: linear-gradient(135deg, var(--blush-peach) 0%, var(--mauve-rose) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
       border-radius: 50%;
       width: 44px;
       height: 44px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
-    .download-btn:hover { background: var(--terracotta); border-color: var(--rose-pastel); }
     .download-btn:active { transform: scale(0.94); }
 
     .counter-text {
       position: absolute;
       bottom: 48px;
       font-size: 11px;
-      color: var(--rose-pastel);
+      color: var(--rose-pale);
       letter-spacing: 2px;
-      font-weight: 500;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.88);
+      font-weight: 600;
     }
-    
-    .loader { border: 2px solid rgba(139, 156, 133, 0.25); border-top: 2px solid var(--rose-pastel); border-radius: 50%; width: 26px; height: 26px; animation: spin 1s linear infinite; margin-bottom: 14px; }
+
+    .loader { border: 2px solid rgba(137, 168, 148, 0.25); border-top: 2px solid var(--eucalyptus-mid); border-radius: 50%; width: 26px; height: 26px; animation: spin 1s linear infinite; margin-bottom: 14px; }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
 
-<div class="glass-card">
-  <span class="date-badge">14 de marzo de 2027 • Los Cedros, Jiménez</span>
-  <h1>Yader &amp; Angélica</h1>
-  <p class="welcome-text">Nuestros Recuerdos</p>
-  <div id="statusText">SINCRONIZANDO...</div>
+  <svg style="display: none;">
+    <defs>
+      <linearGradient id="eucalyptusRoseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#5b7e68" stop-opacity="0.35"/>
+        <stop offset="50%" stop-color="#89a894" stop-opacity="0.65"/>
+        <stop offset="100%" stop-color="#eb9f96" stop-opacity="0.55"/>
+      </linearGradient>
 
-  <a id="download-all-btn" class="btn-action btn-secondary" style="display:none;" href="https://res.cloudinary.com/dhruy6ftj/image/tags/boda_yader_y_angelica.zip" target="_blank" title="Descargar todo el álbum en ZIP">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-    Descargar Álbum
-  </a>
+      <linearGradient id="roseSilkFill" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="30%" stop-color="#f5d7d4" stop-opacity="0.65"/>
+        <stop offset="70%" stop-color="#dce8df" stop-opacity="0.65"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
 
-  <div id="gallery">
-    <div class="empty-state">
-       <div class="loader"></div>
-       <p>Preparando Galería</p>
-       <span>Conectando con el álbum...</span>
+      <g id="silk-waves">
+        <path d="M-100,110 C320,390 680,-60 1150,240 C1320,350 1420,170 1540,260 L1540,900 L-100,900 Z" fill="url(#roseSilkFill)"/>
+        <path d="M-80,170 C380,460 720,-30 1220,280 C1380,380 1460,240 1560,300" fill="none" stroke="url(#eucalyptusRoseGrad)" stroke-width="1.8"/>
+        <path d="M-80,215 C420,390 660,30 1180,320 C1340,410 1440,280 1560,340" fill="none" stroke="#c47d87" stroke-width="1" stroke-dasharray="5,7" opacity="0.6"/>
+        <path d="M-100,720 C380,470 880,880 1540,580" fill="none" stroke="url(#eucalyptusRoseGrad)" stroke-width="1.6"/>
+      </g>
+
+      <g id="bouquet-corner">
+        <path d="M290,410 C240,310 190,210 130,115 C95,65 60,30 25,10" fill="none" stroke="#23442e" stroke-width="1.5" opacity="0.82"/>
+        <path d="M210,280 C255,230 265,160 230,95" fill="none" stroke="#5b7e68" stroke-width="1.3" opacity="0.82"/>
+        <circle cx="230" cy="95" r="19" fill="#89a894" fill-opacity="0.75" stroke="#5b7e68" stroke-width="1"/>
+        <circle cx="105" cy="180" r="21" fill="#a3c1ad" fill-opacity="0.75" stroke="#5b7e68" stroke-width="1"/>
+        <path d="M95,85 C60,95 42,70 62,48 C85,52 92,70 95,85 Z" fill="#23442e" fill-opacity="0.8"/>
+        <path d="M235,260 C270,248 285,218 258,198 C232,212 228,240 235,260 Z" fill="#23442e" fill-opacity="0.78"/>
+        <g transform="translate(135, 125)">
+          <circle cx="0" cy="0" r="36" fill="#f7d5cf" fill-opacity="0.9"/>
+          <path d="M0,-32 C20,-36 38,-14 30,8 C22,28 -4,38 -22,26 C-38,14 -36,-14 -16,-26 C-4,-34 14,-26 18,-10 C22,4 10,18 -4,14 C-18,10 -18,-6 -8,-12" fill="#eb9f96" fill-opacity="0.88" stroke="#c97267" stroke-width="1.1"/>
+          <circle cx="0" cy="-2" r="5" fill="#c97267"/>
+        </g>
+        <g transform="translate(205, 195) scale(0.75)">
+          <circle cx="0" cy="0" r="34" fill="#dfadb4" fill-opacity="0.9"/>
+          <path d="M0,-30 C18,-34 34,-12 28,8 C20,26 -4,34 -20,24 C-34,12 -32,-12 -14,-24 C-4,-30 12,-24 16,-8" fill="#c47d87" stroke="#7a3e48" stroke-width="1.1"/>
+          <circle cx="0" cy="0" r="5" fill="#6b353e"/>
+        </g>
+        <path d="M165,165 C195,145 215,128 232,108" fill="none" stroke="#5e2b32" stroke-width="1.1"/>
+        <circle cx="232" cy="108" r="3.8" fill="#5e2b32"/>
+        <circle cx="220" cy="118" r="3.4" fill="#7a3e48"/>
+        <circle cx="212" cy="128" r="3.2" fill="#5e2b32"/>
+      </g>
+
+      <g id="crest-royal">
+        <path d="M20,38 C65,38 82,18 120,18 C158,18 175,38 220,38" fill="none" stroke="#c98a88" stroke-width="1.35"/>
+        <path d="M88,24 C78,14 64,16 60,24 C66,30 78,30 88,24 Z" fill="#23442e" fill-opacity="0.85"/>
+        <path d="M152,24 C162,14 176,16 180,24 C174,30 162,30 152,24 Z" fill="#23442e" fill-opacity="0.85"/>
+        <circle cx="100" cy="20" r="7" fill="#eb9f96" fill-opacity="0.9"/>
+        <circle cx="140" cy="20" r="7" fill="#eb9f96" fill-opacity="0.9"/>
+        <circle cx="120" cy="18" r="9" fill="#c47d87"/>
+        <circle cx="120" cy="18" r="3" fill="#ffffff"/>
+      </g>
+
+      <g id="fine-rings">
+        <path d="M10,28 C42,12 68,36 92,26" fill="none" stroke="#c98a88" stroke-width="1.35" stroke-linecap="round"/>
+        <path d="M220,28 C188,12 162,36 138,26" fill="none" stroke="#c98a88" stroke-width="1.35" stroke-linecap="round"/>
+        <path d="M48,23 C42,15 51,12 57,19 C54,22 51,23 48,23 Z" fill="#23442e" opacity="0.85"/>
+        <path d="M68,25 C62,17 71,14 77,21 C74,24 71,25 68,25 Z" fill="#89a894" opacity="0.9"/>
+        <path d="M182,23 C188,15 179,12 173,19 C176,22 179,23 182,23 Z" fill="#23442e" opacity="0.85"/>
+        <path d="M162,25 C168,17 159,14 153,21 C156,24 159,25 162,25 Z" fill="#89a894" opacity="0.9"/>
+        <circle cx="108" cy="26" r="11" fill="none" stroke="#23442e" stroke-width="1.8"/>
+        <circle cx="122" cy="26" r="11" fill="none" stroke="#c47d87" stroke-width="1.8"/>
+      </g>
+
+      <g id="footer-flourish">
+        <path d="M25,16 C65,26 125,26 165,16" fill="none" stroke="#c98a88" stroke-width="1.2" opacity="0.9"/>
+        <path d="M65,18 C82,28 108,28 125,18" fill="none" stroke="#89a894" stroke-width="1.1" opacity="0.9"/>
+        <circle cx="95" cy="22" r="3" fill="#6b353e"/>
+        <circle cx="78" cy="20" r="2.5" fill="#eb9f96"/>
+        <circle cx="112" cy="20" r="2.5" fill="#eb9f96"/>
+      </g>
+    </defs>
+  </svg>
+
+  <svg class="bg-silk-waves" viewBox="0 0 1440 900" preserveAspectRatio="none"><use href="#silk-waves"/></svg>
+  <svg class="bg-botanical botanical-tl" viewBox="0 0 320 420"><use href="#bouquet-corner"/></svg>
+  <svg class="bg-botanical botanical-br" viewBox="0 0 320 420"><use href="#bouquet-corner"/></svg>
+
+  <div class="stationery-card">
+    <svg class="botanical-crest" viewBox="0 0 240 48"><use href="#crest-royal"/></svg>
+    <span class="date-badge">14 • Marzo • 2027</span>
+    <h1>Yader &amp; Angélica</h1>
+    <svg class="rings-icon" viewBox="0 0 230 52"><use href="#fine-rings"/></svg>
+    <div class="fine-divider"></div>
+    <p class="welcome-text">Nuestros Recuerdos</p>
+    <div id="statusText">SINCRONIZANDO...</div>
+
+    <a id="download-all-btn" class="btn-action btn-secondary" style="display:none;" href="https://res.cloudinary.com/dhruy6ftj/image/tags/boda_yader_y_angelica.zip" target="_blank" title="Descargar todo el álbum en ZIP">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Descargar Álbum
+    </a>
+
+    <div id="gallery">
+      <div class="empty-state">
+        <div class="loader"></div>
+        <p>Preparando Galería</p>
+        <span>Conectando con el álbum...</span>
+      </div>
+    </div>
+
+    <svg class="botanical-footer" viewBox="0 0 190 36"><use href="#footer-flourish"/></svg>
+  </div>
+
+  <button class="btn-update" onclick="loadGallery()" title="Actualizar Galería">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="22"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+  </button>
+
+  <div id="mediaModal" class="modal">
+    <a id="download-btn" class="download-btn" onclick="shareOrDownload(event)" title="Guardar en carrete">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+    </a>
+
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <div id="modal-content">
+      <button class="nav-btn prev" onclick="move(-1, event)">&#10094;</button>
+      <div id="media-container" style="width:100%; display:flex; justify-content:center;"></div>
+      <button class="nav-btn next" onclick="move(1, event)">&#10095;</button>
+      <div class="counter-text" id="modal-counter"></div>
     </div>
   </div>
-</div>
 
-<button class="btn-update" onclick="loadGallery()" title="Actualizar Galería">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="22"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-</button>
+  <script>
+    const cloudName = "dhruy6ftj";
+    const tag = "boda_yader_y_angelica";
+    let items = [];
+    let currentIndex = 0;
 
-<div id="mediaModal" class="modal">
-  <a id="download-btn" class="download-btn" onclick="shareOrDownload(event)" title="Guardar en carrete">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-  </a>
+    async function loadGallery() {
+      const statusText = document.getElementById('statusText');
+      const container = document.getElementById('gallery');
+      const downloadAllBtn = document.getElementById('download-all-btn');
 
-  <span class="close-modal" onclick="closeModal()">&times;</span>
-  <div id="modal-content">
-    <button class="nav-btn prev" onclick="move(-1, event)">&#10094;</button>
-    <div id="media-container" style="width:100%; display:flex; justify-content:center;"></div>
-    <button class="nav-btn next" onclick="move(1, event)">&#10095;</button>
-    <div class="counter-text" id="modal-counter"></div>
-  </div>
-</div>
+      try {
+        const [imgRes, vidRes] = await Promise.allSettled([
+          fetch(`https://res.cloudinary.com/${cloudName}/image/list/v${Date.now()}/${tag}.json`).then(r => r.json()),
+          fetch(`https://res.cloudinary.com/${cloudName}/video/list/v${Date.now()}/${tag}.json`).then(r => r.json()).catch(() => ({resources:[]}))
+        ]);
 
-<script>
-  const cloudName = "dhruy6ftj";
-  const tag = "boda_yader_y_angelica";
-  let items = [];
-  let currentIndex = 0;
+        let all = [];
+        if (imgRes.status === 'fulfilled') all = [...all, ...(imgRes.value.resources || [])];
+        if (vidRes.status === 'fulfilled') all = [...all, ...(vidRes.value.resources || [])];
 
-  async function loadGallery() {
-    const statusText = document.getElementById('statusText');
-    const container = document.getElementById('gallery');
-    const downloadAllBtn = document.getElementById('download-all-btn');
-    
-    try {
-      const [imgRes, vidRes] = await Promise.allSettled([
-        fetch(`https://res.cloudinary.com/${cloudName}/image/list/v${Date.now()}/${tag}.json`).then(r => r.json()),
-        fetch(`https://res.cloudinary.com/${cloudName}/video/list/v${Date.now()}/${tag}.json`).then(r => r.json()).catch(() => ({resources:[]}))
-      ]);
+        items = all.sort((a,b) => b.version - a.version).map(m => {
+          const isVid = ['mp4','mov','webm'].includes(m.format.toLowerCase());
+          const type = isVid ? 'video' : 'image';
+          const thumbFormat = isVid ? 'jpg' : m.format;
 
-      let all = [];
-      if (imgRes.status === 'fulfilled') all = [...all, ...(imgRes.value.resources || [])];
-      if (vidRes.status === 'fulfilled') all = [...all, ...(vidRes.value.resources || [])];
-
-      items = all.sort((a,b) => b.version - a.version).map(m => {
-        const isVid = ['mp4','mov','webm'].includes(m.format.toLowerCase());
-        const type = isVid ? 'video' : 'image';
-        const thumbFormat = isVid ? 'jpg' : m.format;
-
-        return {
-          isVid,
-          format: m.format,
-          thumb: `https://res.cloudinary.com/${cloudName}/${type}/upload/c_thumb,w_400,h_400,g_auto,q_auto:low,f_auto/v${m.version}/${m.public_id}.${thumbFormat}`,
-          full: `https://res.cloudinary.com/${cloudName}/${type}/upload/c_limit,w_1080,f_auto,q_auto:eco/v${m.version}/${m.public_id}.${m.format}`,
-          original: `https://res.cloudinary.com/${cloudName}/${type}/upload/v${m.version}/${m.public_id}.${m.format}`,
-          download: `https://res.cloudinary.com/${cloudName}/${type}/upload/fl_attachment/v${m.version}/${m.public_id}.${m.format}`
-        };
-      });
-
-      if (items.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-            <p>Sé el primero</p>
-            <span>Aún no hay fotos. ¡Sube la primera!</span>
-          </div>`;
-        statusText.innerText = "GALERÍA VACÍA";
-        downloadAllBtn.style.display = 'none';
-      } else {
-        render();
-        statusText.innerText = `${items.length} MOMENTOS COMPARTIDOS`;
-        downloadAllBtn.style.display = 'inline-flex';
-      }
-    } catch (e) { 
-      statusText.innerText = "ERROR AL CONECTAR"; 
-    }
-  }
-
-  function render() {
-    const container = document.getElementById('gallery');
-    container.innerHTML = items.map((m, i) => `
-      <div class="media-card" onclick="openModal(${i})">
-        <img src="${m.thumb}" loading="${i < 12 ? 'eager' : 'lazy'}" ${i < 6 ? 'fetchpriority="high"' : ''} alt="Recuerdo de Boda">
-        ${m.isVid ? `<div class="play-icon">▶</div>` : ''}
-      </div>
-    `).join('');
-  }
-
-  function openModal(i) {
-    currentIndex = i;
-    const modal = document.getElementById('mediaModal');
-    modal.style.display = 'flex';
-    renderMedia();
-    setTimeout(() => modal.classList.add('show'), 10);
-  }
-
-  function renderMedia() {
-    const container = document.getElementById('media-container');
-    const m = items[currentIndex];
-    
-    container.innerHTML = m.isVid ? 
-      `<video class="modal-media" src="${m.full}" controls autoplay playsinline onerror="this.src='${m.original}'" style="background: black;"></video>` :
-      `<img class="modal-media" src="${m.full}" onerror="this.src='${m.original}'" fetchpriority="high">`;
-    
-    document.getElementById('modal-counter').innerText = `${currentIndex + 1} / ${items.length}`;
-    document.getElementById('download-btn').href = m.download;
-    
-    preload((currentIndex + 1) % items.length);
-    preload((currentIndex - 1 + items.length) % items.length);
-  }
-
-  function preload(idx) {
-    const m = items[idx];
-    if(m && !m.isVid) { const img = new Image(); img.src = m.full; }
-  }
-
-  function move(dir, e) {
-    if(e) e.stopPropagation();
-    currentIndex = (currentIndex + dir + items.length) % items.length;
-    renderMedia();
-  }
-
-  function closeModal() {
-    const modal = document.getElementById('mediaModal');
-    modal.classList.remove('show');
-    setTimeout(() => { modal.style.display = 'none'; document.getElementById('media-container').innerHTML = ''; }, 300);
-  }
-
-  document.getElementById('modal-content').onclick = (e) => { if(e.target.id === 'modal-content') closeModal(); };
-
-  async function shareOrDownload(e) {
-    e.preventDefault();
-    const m = items[currentIndex];
-    const btn = document.getElementById('download-btn');
-    
-    const originalIcon = btn.innerHTML;
-    btn.innerHTML = '<div style="width:18px;height:18px;border:2px solid transparent;border-top-color:var(--white-ivory);border-radius:50%;animation:spin 1s linear infinite;"></div>';
-    btn.style.pointerEvents = 'none';
-
-    try {
-      const response = await fetch(m.original);
-      const blob = await response.blob();
-      const file = new File([blob], `Boda_Yader_y_Angelica.${m.format}`, { type: blob.type });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: 'Recuerdo de Boda',
+          return {
+            isVid,
+            format: m.format,
+            thumb: `https://res.cloudinary.com/${cloudName}/${type}/upload/c_thumb,w_400,h_400,g_auto,q_auto:low,f_auto/v${m.version}/${m.public_id}.${thumbFormat}`,
+            full: `https://res.cloudinary.com/${cloudName}/${type}/upload/c_limit,w_1080,f_auto,q_auto:eco/v${m.version}/${m.public_id}.${m.format}`,
+            original: `https://res.cloudinary.com/${cloudName}/${type}/upload/v${m.version}/${m.public_id}.${m.format}`,
+            download: `https://res.cloudinary.com/${cloudName}/${type}/upload/fl_attachment/v${m.version}/${m.public_id}.${m.format}`
+          };
         });
-      } else {
-        window.open(m.download, '_blank');
+
+        if (items.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              <p>Sé el primero</p>
+              <span>Aún no hay fotos. ¡Sube la primera!</span>
+            </div>`;
+          statusText.innerText = "GALERÍA VACÍA";
+          downloadAllBtn.style.display = 'none';
+        } else {
+          render();
+          statusText.innerText = `${items.length} MOMENTOS COMPARTIDOS`;
+          downloadAllBtn.style.display = 'inline-flex';
+        }
+      } catch (e) {
+        statusText.innerText = "ERROR AL CONECTAR";
       }
-    } catch (error) {
-      window.open(m.download, '_blank');
-    } finally {
-      btn.innerHTML = originalIcon;
-      btn.style.pointerEvents = 'auto';
     }
-  }
 
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let isSwiping = false;
-  const modalElement = document.getElementById('mediaModal');
-
-  modalElement.addEventListener('touchstart', e => {
-    if (e.touches.length > 1) { isSwiping = false; return; }
-    isSwiping = true;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, {passive: true});
-
-  modalElement.addEventListener('touchend', e => {
-    if(!modalElement.classList.contains('show') || !isSwiping) return;
-    if (e.changedTouches.length > 1) return;
-
-    const diffX = touchStartX - e.changedTouches[0].clientX;
-    const diffY = touchStartY - e.changedTouches[0].clientY;
-
-    if (Math.abs(diffX) > 70 && Math.abs(diffX) > Math.abs(diffY)) {
-      move(diffX > 0 ? 1 : -1);
+    function render() {
+      const container = document.getElementById('gallery');
+      container.innerHTML = items.map((m, i) => `
+        <div class="media-card" onclick="openModal(${i})">
+          <img src="${m.thumb}" loading="${i < 12 ? 'eager' : 'lazy'}" ${i < 6 ? 'fetchpriority="high"' : ''} alt="Recuerdo de Boda">
+          ${m.isVid ? `<div class="play-icon">▶</div>` : ''}
+        </div>
+      `).join('');
     }
-    isSwiping = false;
-  }, {passive: true});
 
-  window.onload = loadGallery;
-  setInterval(loadGallery, 60000);
-</script>
+    function openModal(i) {
+      currentIndex = i;
+      const modal = document.getElementById('mediaModal');
+      modal.style.display = 'flex';
+      renderMedia();
+      setTimeout(() => modal.classList.add('show'), 10);
+    }
+
+    function renderMedia() {
+      const container = document.getElementById('media-container');
+      const m = items[currentIndex];
+
+      container.innerHTML = m.isVid ?
+        `<video class="modal-media" src="${m.full}" controls autoplay playsinline onerror="this.src='${m.original}'" style="background: black;"></video>` :
+        `<img class="modal-media" src="${m.full}" onerror="this.src='${m.original}'" fetchpriority="high">`;
+
+      document.getElementById('modal-counter').innerText = `${currentIndex + 1} / ${items.length}`;
+      document.getElementById('download-btn').href = m.download;
+
+      preload((currentIndex + 1) % items.length);
+      preload((currentIndex - 1 + items.length) % items.length);
+    }
+
+    function preload(idx) {
+      const m = items[idx];
+      if(m && !m.isVid) { const img = new Image(); img.src = m.full; }
+    }
+
+    function move(dir, e) {
+      if(e) e.stopPropagation();
+      currentIndex = (currentIndex + dir + items.length) % items.length;
+      renderMedia();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('mediaModal');
+      modal.classList.remove('show');
+      setTimeout(() => { modal.style.display = 'none'; document.getElementById('media-container').innerHTML = ''; }, 300);
+    }
+
+    document.getElementById('modal-content').onclick = (e) => { if(e.target.id === 'modal-content') closeModal(); };
+
+    async function shareOrDownload(e) {
+      e.preventDefault();
+      const m = items[currentIndex];
+      const btn = document.getElementById('download-btn');
+
+      const originalIcon = btn.innerHTML;
+      btn.innerHTML = '<div style="width:18px;height:18px;border:2px solid transparent;border-top-color:#ffffff;border-radius:50%;animation:spin 1s linear infinite;"></div>';
+      btn.style.pointerEvents = 'none';
+
+      try {
+        const response = await fetch(m.original);
+        const blob = await response.blob();
+        const file = new File([blob], `Boda_Yader_y_Angelica.${m.format}`, { type: blob.type });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'Recuerdo de Boda',
+          });
+        } else {
+          window.open(m.download, '_blank');
+        }
+      } catch (error) {
+        window.open(m.download, '_blank');
+      } finally {
+        btn.innerHTML = originalIcon;
+        btn.style.pointerEvents = 'auto';
+      }
+    }
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isSwiping = false;
+    const modalElement = document.getElementById('mediaModal');
+
+    modalElement.addEventListener('touchstart', e => {
+      if (e.touches.length > 1) { isSwiping = false; return; }
+      isSwiping = true;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, {passive: true});
+
+    modalElement.addEventListener('touchend', e => {
+      if(!modalElement.classList.contains('show') || !isSwiping) return;
+      if (e.changedTouches.length > 1) return;
+
+      const diffX = touchStartX - e.changedTouches[0].clientX;
+      const diffY = touchStartY - e.changedTouches[0].clientY;
+
+      if (Math.abs(diffX) > 70 && Math.abs(diffX) > Math.abs(diffY)) {
+        move(diffX > 0 ? 1 : -1);
+      }
+      isSwiping = false;
+    }, {passive: true});
+
+    window.onload = loadGallery;
+    setInterval(loadGallery, 60000);
+  </script>
 </body>
 </html>
