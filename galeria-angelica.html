@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Galería • Yader &amp; Angélica</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --white-ivory: #fdfbf9;
+      --rose-pale: #f2c6c2;
+      --rose-button: #c47d82;
+      --rose-dark: #9e585e;
+      --eucalyptus: #5b7e68;
+      --card-surface: rgba(255, 255, 255, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      background-color: #142218;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(91, 126, 104, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(196, 125, 130, 0.18) 0%, transparent 45%),
+        linear-gradient(160deg, #142218 0%, #1c2f22 55%, #121d15 100%);
+      color: var(--white-ivory);
+      min-height: 100svh;
+      padding: 36px 16px 70px 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header-box {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .header-box .subtitulo {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-pale);
+      font-weight: 500;
+      display: block;
+    }
+
+    .header-box h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      font-weight: 400;
+      color: var(--rose-pale);
+      margin: 4px 0;
+      line-height: 1.08;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    .header-box p {
+      margin: 6px auto 0 auto;
+      max-width: 560px;
+      font-size: 0.96rem;
+      color: rgba(253, 251, 249, 0.88);
+      line-height: 1.6;
+    }
+
+    .top-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      background: var(--eucalyptus);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 26px;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 1.5px;
+      font-family: 'Poppins', sans-serif;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.15s ease;
+    }
+
+    .btn:hover { background: #496955; }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .btn-secondary:hover {
+      background: rgba(242, 198, 194, 0.22);
+    }
+
+    .status-line {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--rose-pale);
+      margin-bottom: 18px;
+      min-height: 22px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .header-box h1 { font-size: 3.3rem; }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .media-card {
+      background: var(--card-surface);
+      border: 1px solid rgba(242, 198, 194, 0.2);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, border-color 0.25s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(242, 198, 194, 0.55);
+    }
+
+    .media-card img,
+    .media-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(20, 34, 24, 0.82);
+      color: var(--rose-pale);
+      border: 1px solid rgba(242, 198, 194, 0.45);
+      border-radius: 20px;
+      padding: 3px 9px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    /* --- VISOR MODAL --- */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(14, 23, 17, 0.95);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-media {
+      max-width: 92vw;
+      max-height: 78vh;
+      border-radius: 12px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      object-fit: contain;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      color: #ffffff;
+      font-size: 40px;
+      font-weight: 300;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 10px;
+    }
+
+    .modal-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header-box">
+      <span class="subtitulo">14 de marzo de 2027 • Los Cedros, Jiménez</span>
+      <h1>Yader &amp; Angélica</h1>
+      <p>Galería de recuerdos de la boda. Toca cualquier foto o video para verla en tamaño completo o descargarla.</p>
+    </div>
+
+    <div class="top-bar">
+      <button class="btn" onclick="cargarGaleria()">Actualizar galería</button>
+      <a href="boda.html" class="btn btn-secondary">Volver a la invitación</a>
+    </div>
+
+    <div id="statusLine" class="status-line">Cargando galería...</div>
+    <div id="galleryGrid" class="gallery-grid"></div>
+  </div>
+
+  <div id="visorModal" class="modal" onclick="cerrarVisor(event)">
+    <span class="close-modal" onclick="cerrarVisor(event)" aria-label="Cerrar">&times;</span>
+    <div id="visorContenido"></div>
+    <div class="modal-actions">
+      <a id="btnDescargar" href="#" download class="btn">Descargar foto / video</a>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE CLOUDINARY PARA YADER Y ANGÉLICA
+    // Cuenta: dhruy6ftj | Carpeta: boda_yader_y_angelica
+    // Coloca en CLOUDINARY_FEED_URL la URL JSON pública con la lista de recursos
+    // subidos a esa carpeta.
+    // =========================================================================
+    const CLOUDINARY_CLOUD_NAME = 'dhruy6ftj';
+    const CLOUDINARY_FOLDER = 'boda_yader_y_angelica';
+    const CLOUDINARY_FEED_URL = '';
+
+    let itemsGaleria = [];
+
+    function construirUrlVisual(item) {
+      if (typeof item === 'string') return item;
+      if (item.url || item.secure_url) return item.url || item.secure_url;
+      const tipo = item.resource_type === 'video' ? 'video' : 'image';
+      const formato = item.format ? `.${item.format}` : '';
+      return `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/${tipo}/upload/f_auto,q_auto/${item.public_id}${formato}`;
+    }
+
+    function construirUrlDescarga(item) {
+      if (typeof item === 'string') return item;
+      if (item.secure_url || item.url) {
+        const baseUrl = item.secure_url || item.url;
+        return baseUrl.includes('/upload/')
+          ? baseUrl.replace('/upload/', '/upload/fl_attachment/')
+          : baseUrl;
+      }
+      const tipo = item.resource_type === 'video' ? 'video' : 'image';
+      const formato = item.format ? `.${item.format}` : '';
+      return `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/${tipo}/upload/fl_attachment/${item.public_id}${formato}`;
+    }
+
+    function esVideo(item) {
+      if (typeof item === 'string') return /\.(mp4|mov|webm|m4v)(\?|$)/i.test(item);
+      return item.resource_type === 'video' || /\.(mp4|mov|webm|m4v)$/i.test(item.format || '');
+    }
+
+    function perteneceAlFolder(item) {
+      if (!CLOUDINARY_FOLDER) return true;
+      if (typeof item === 'string') return item.includes(`/${CLOUDINARY_FOLDER}/`);
+      const folderCampo = item.folder || item.asset_folder || '';
+      const publicId = item.public_id || '';
+      return folderCampo.includes(CLOUDINARY_FOLDER) || publicId.includes(`${CLOUDINARY_FOLDER}/`);
+    }
+
+    async function cargarGaleria() {
+      const statusLine = document.getElementById('statusLine');
+      const grid = document.getElementById('galleryGrid');
+      statusLine.innerText = 'Cargando galería...';
+
+      if (!CLOUDINARY_FEED_URL) {
+        grid.innerHTML = '';
+        statusLine.innerText = `Configura CLOUDINARY_FEED_URL con el feed JSON de la carpeta "${CLOUDINARY_FOLDER}" para mostrar los archivos.`;
+        return;
+      }
+
+      try {
+        const res = await fetch(`${CLOUDINARY_FEED_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error('No se pudo cargar el listado de fotos');
+        const data = await res.json();
+        const lista = Array.isArray(data) ? data : (data.resources || data.items || []);
+
+        itemsGaleria = lista
+          .filter(perteneceAlFolder)
+          .map((entry, idx) => ({
+            id: entry.public_id || idx,
+            url: construirUrlVisual(entry),
+            downloadUrl: construirUrlDescarga(entry),
+            isVideo: esVideo(entry),
+            titulo: entry.display_name || entry.public_id || `Recuerdo ${idx + 1}`
+          }));
+
+        renderGaleria();
+      } catch (err) {
+        grid.innerHTML = '';
+        statusLine.innerText = `Error al cargar la galería: ${err.message}`;
+      }
+    }
+
+    function renderGaleria() {
+      const statusLine = document.getElementById('statusLine');
+      const grid = document.getElementById('galleryGrid');
+
+      if (!itemsGaleria.length) {
+        grid.innerHTML = '';
+        statusLine.innerText = 'Aún no hay fotos o videos en la carpeta boda_yader_y_angelica.';
+        return;
+      }
+
+      statusLine.innerText = `${itemsGaleria.length} ${itemsGaleria.length === 1 ? 'archivo disponible' : 'archivos disponibles'}`;
+
+      grid.innerHTML = itemsGaleria.map((item, idx) => {
+        const mediaHtml = item.isVideo
+          ? `<video src="${escapeAttr(item.url)}" muted playsinline preload="metadata"></video><span class="video-badge">Video</span>`
+          : `<img src="${escapeAttr(item.url)}" loading="lazy" decoding="async" alt="${escapeAttr(item.titulo)}">`;
+
+        return `
+          <div class="media-card" onclick="abrirVisor(${idx})">
+            ${mediaHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function abrirVisor(index) {
+      const item = itemsGaleria[index];
+      if (!item) return;
+
+      const modal = document.getElementById('visorModal');
+      const contenido = document.getElementById('visorContenido');
+      const btnDescargar = document.getElementById('btnDescargar');
+
+      if (item.isVideo) {
+        contenido.innerHTML = `<video src="${escapeAttr(item.url)}" class="modal-media" controls autoplay playsinline></video>`;
+      } else {
+        contenido.innerHTML = `<img src="${escapeAttr(item.url)}" class="modal-media" alt="${escapeAttr(item.titulo)}">`;
+      }
+
+      btnDescargar.href = item.downloadUrl;
+      modal.classList.add('open');
+    }
+
+    function cerrarVisor(e) {
+      const modal = document.getElementById('visorModal');
+      if (e.target === modal || e.target.classList.contains('close-modal')) {
+        modal.classList.remove('open');
+        document.getElementById('visorContenido').innerHTML = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('visorModal');
+        modal.classList.remove('open');
+        document.getElementById('visorContenido').innerHTML = '';
+      }
+    });
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    cargarGaleria();
+  </script>
+</body>
+</html>
